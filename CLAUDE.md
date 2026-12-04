@@ -62,6 +62,7 @@ data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
 - `parse_death.py` - 处理肉鸽模式数据，从 deathUnlockClass 提取解锁项、从 deathMapListClass 提取地图列表（father name="deathMap"），输出 deathUnlock.json + deathMapList.json
 - `parse_peak.py` - 处理巅峰等级数据，从 peakExpClass 提取各等级所需经验（换行数字，支持科学计数法）、从 peakProClass 提取属性词条，输出 peakExp.json + peakPro.json
 - `parse_outfit.py` - 处理套件数据，从 outfitClass 提取 `<one>`（套件）及其 `<must>`（装备要求）条件，输出 Outfit.json
+- `parse_head.py` - 处理称号数据，从 headClass 按 father 分组提取 `<head>`（含 condition / addObjJson），输出单个 head.json
 - `mixed.py` - 全量运行入口，自动发现 scripts/ 下所有 parse_*.py 并按依赖顺序运行（parse_arms、parse_suit 提前，其余按字母序）；运行结束后与「上一版本」的 data 输出做对比，输出各数据集变动报告
 
 ## 常用命令
@@ -127,6 +128,9 @@ python scripts/parse_outfit.py
 # 处理属性数据（输出至 data/others/property/）
 python scripts/parse_property.py
 
+# 处理称号数据（输出至 data/others/head/）
+python scripts/parse_head.py
+
 # 全量运行所有处理器（自动发现脚本并按依赖顺序执行，结束后输出数据变动对比）
 python scripts/mixed.py
 
@@ -167,6 +171,7 @@ pip install -e .
 - **秘境**：存储在 `<father name="...">` → `<body>` → `<drop>` → `<gift>` 四层嵌套下。body 为秘境首领，drop 含掉落物品（gift 格式 type;name;num）
 - **神秘商人**：存储在blackMarketThingsClass → `<blackMarketThings>`、blackMarketPriceClass → `<father name="blackMartket">`的相关文件下。
 - **套件**：存储在 outfitClass 的 `<data>` → `<one>`（套件）→ `<must>`（装备要求，含 type/partType/colorArr/nameArr/lv）结构下
+- **称号**：存储在 headClass 的 `<father name/cnName>` → `<head>` 结构下，head 含 `<condition>`（属性型）与 `<addObjJson>`（单引号字典字面量）子标签
 
 ### XML 屏蔽列表
 
