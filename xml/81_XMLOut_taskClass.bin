@@ -2531,6 +2531,58 @@
 			<gift>things;yaGem;4</gift>
 		</task>
 		
+		<![CDATA[完结]]>
+		<task name="mainLast1" cnName="崖边第一尸" lv="99" unlockLv="30">
+			<shortText>完成对话</shortText>
+			<uiConditionText>完成对话</uiConditionText>
+			<description>制毒师的检测显示，绿岛病毒与溪山病毒很可能是同一种，爆枪小队最终会不会成为散播病毒的罪人？</description>
+			<!-- 目的地 -->
+			<worldMapId>MainUpland</worldMapId>
+			<levelId>mainLast1</levelId>
+			<gift>things;yaGem;5</gift>
+		</task>
+		<task name="mainLast2" cnName="阿禾的哥哥" lv="99" unlockLv="30">
+			<shortText>死于僵尸之手</shortText>
+			<uiConditionText>死于僵尸之手</uiConditionText>
+			<description>新型病毒蔓延之时，高地市民阿禾的哥哥前往北斗城寻找阿禾的掌机，他能安全回归吗？</description>
+			<!-- 目的地 -->
+			<worldMapId>BeiDou</worldMapId>
+			<levelId>mainLast2</levelId>
+			<gift>things;yaGem;5</gift>
+		</task>
+		
+		<task name="mainLast3" cnName="大义与小义" lv="99" unlockLv="30">
+			<shortText>完成对话</shortText>
+			<uiConditionText>完成对话</uiConditionText>
+			<description>阿禾将哥哥的死归咎于小白，小白自责不已，继而萌生退意。</description>
+			<!-- 目的地 -->
+			<worldMapId>UplandEast</worldMapId>
+			<levelId>mainLast3</levelId>
+			<gift>things;yaGem;5</gift>
+		</task>
+		
+		<task name="mainLast4" cnName="英雄本心" lv="99" unlockLv="30">
+			<shortText>清理爬崖的僵尸</shortText>
+			<uiConditionText>清理爬崖的僵尸</uiConditionText>
+			<description>大批只受副手伤害的新型僵尸从东坡崖壁爬上高地，高地是否能守住？</description>
+			<!-- 目的地 -->
+			<worldMapId>UplandEast</worldMapId>
+			<levelId>mainLast4</levelId>
+			<gift>things;yaGem;5</gift>
+		</task>
+		
+		<task name="finalChoice" cnName="最后的抉择（大结局倒计时）" lv="99" unlockLv="30">
+			<shortText></shortText>
+			<uiConditionText></uiConditionText>
+			<description>新型病毒正以惊人的速度在扩散……高地上，爆枪小队挡住了最凶猛的一波僵尸潮，他们依然是英雄；可在大陆，他们却已经成了罪人。如果你是主角，你该如何面对？请做出选择！</description>
+			<!-- 目的地 -->
+			<worldMapId></worldMapId>
+			<levelId></levelId>
+			
+		</task>
+		
+		
+		
 	</father>
 	
 		

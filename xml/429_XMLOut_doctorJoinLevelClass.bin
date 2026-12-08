@@ -95,7 +95,7 @@
 				<say target="制毒师"><content>很好！秒杀了一只小怪。</content></say>
 				<say target="制毒师"><content>不过对首领的效果就没那么好了。</content></say>
 				<say target="制毒师"><content>叠满腐毒后，每次疫病爆发只能造成10%伤害。</content></say>
-				<say target="制毒师"><content>而且只能对生命值低于40%的首领无效。</content></say>
+				<say target="制毒师"><content>而且对生命值低于40%的首领无效。</content></say>
 				<say target="制毒师"><content>我来测试一下。</content></say>
 			</sayList>
 			<sayList name="s4">

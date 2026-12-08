@@ -263,6 +263,51 @@
 		</scene>
 		
 		<scene>
+			<name>UplandEast</name>
+			<cnName>高地东坡</cnName>
+			<swfUrl>swf/scene/UplandEast.swf</swfUrl>
+			<sceneWidth>2935</sceneWidth>
+			<sceneHeight>1200</sceneHeight>
+			<viewRangeRect>0,0,2935,1200</viewRangeRect>	
+			<layer>
+				<imgName>front</imgName>				
+				<moveRateX>1</moveRateX>			
+				<moveRateY>1</moveRateY>			
+				<containerName>top</containerName>	
+			</layer>
+			<layer>
+				<imgName>floor</imgName>				
+				<moveRateX>1</moveRateX>			
+				<moveRateY>1</moveRateY>			
+			</layer>
+			<layer>
+				<imgName>back2</imgName>				
+				<containerName>last</containerName>	
+				<width>1125</width>					
+				<height>715</height>
+				<moveRateX>0</moveRateX>			
+				<moveRateY>0</moveRateY>		
+			</layer>
+				<layer>
+				<imgName>back3</imgName>				
+				<containerName>last</containerName>	
+				<width>1052</width>					
+				<height>656</height>
+				<moveRateX>0</moveRateX>			
+				<moveRateY>0</moveRateY>		
+			</layer>
+			<layer>
+				<imgName>back</imgName>				
+				<containerName>last</containerName>	
+				<width>960</width>					
+				<height>600</height>
+				<moveRateX>0</moveRateX>			
+				<moveRateY>0</moveRateY>			
+			</layer>
+			<spiderData>CSEBCoEjAQVpZAdhcnIJdHlwZQN4A0YDeQNHDWp1bXBSYQNIDWZhdGhlcgYFbjAJAwEGBW4xBgEEMwQABIdoBAAEAAQAAQoBBhYJBQEGFAYFbjIGAQSBdAQABIdsBAAEAAQAAQoBBhgJBQEGFgYFbjMGAQSDMwQABIduBAAEAAQAAQoBBhoJBQEGGAYFbjQGAQSEagQABIdvBAAEAAQAAQoBBhwJBQEGGgYFbjUGAQSGGgQABIdwBAAEAAQAAQoBBh4JBQEGHAYFbjYGAQSHRgQABIdtBAAEAAQAAQoBBiAJBQEGHgYFbjcGAQSJEwQABIdnBAAEAAQAAQoBBiIJBQEGIAYFbjgGAQSKSgQABIdsBAAEAAQAAQoBBiQJBQEGIgYFbjkGAQSMCAQABIdzBAAEAAQAAQoBBiYJBQEGJAYHbjEwBgEEjS8EAASHfQQABAAEAAEKAQYoCQUBBiYGB24xMQYBBI5uBAAEiAYEAAQABAABCgEGKgkFAQYoBgduMTIGAQSQJAQABIgSBAAEAAQAAQoBBiwJBQEGKgYHbjEzBgEEkXIEAASIJgQABAAEAAEKAQYuCQUBBiwGB24xNAYBBJMoBAAEiDoEAAQABAABCgEGMAkFAQYuBgduMTUGAQSUVAQABIg/BAAEAAQAAQoBBjIJAwEGMAYBBJYJBAAEiEoEAAQABAAB</spiderData>
+		</scene>
+		
+		<scene>
 			<name>FutureUpland</name>
 			<cnName>战斧高地2053</cnName>
 			<swfUrl>swf/scene/FutureUpland360.swf</swfUrl>

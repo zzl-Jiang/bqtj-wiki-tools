@@ -232,6 +232,18 @@
 				</level>
 			</levelArr>
 		</place>
+		<place lv="999" cnName="高地东坡">
+			<name>UplandEast</name>
+			<cnName>高地东坡</cnName><noTaskB>1</noTaskB>
+			<geogType>city</geogType>
+			<mustWinShowB>1</mustWinShowB>
+			<levelArr>
+				<level>
+					<name>MainUpland_re</name>
+				</level>
+			</levelArr>
+		</place>
+		
 		<place lv="999" cnName="战斧高地2053">
 			<name>FutureUpland</name>
 			<cnName>战斧高地2053</cnName><noTaskB>1</noTaskB>

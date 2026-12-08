@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<data id="mainLast" cnName="主线完结" author="沃龙先生">
+	<info></info>
+	<father name="normal" cn="关卡">
+		<gather>
+			<level name="mainLast1" cnName="爬崖的僵尸">
+				<sceneLabel>MainUpland</sceneLabel>
+				<!-- 掉落 -->
+				<info modeDiy="plot" noPetB="1" allMoreB="1" noPropsB="1" noTreasureB="1" noAIB="1" taskB="1" />
+				<drop noB="1" noChargerBasinB="1" />
+				<!-- 区域集 -->
+				<rectG>
+					<rect id="rwe1">302,587,100,20</rect>
+					<rect id="rwe2">-101,587,20,20</rect>
+				</rectG>
+				<!-- 发兵集 -->
+				<unitG>
+					
+					<allDefault aiOrder="patrolGlobal" noSuperB="1"></allDefault>
+					<unitOrder id="weFly" camp="we">
+						<unit cnName="处决者"/>
+					</unitOrder>
+					<unitOrder id="we1" camp="we">
+						<unit cnName="玉晴" aiOrder="followBody:p1"/>
+					</unitOrder>
+					<unitOrder id="we2" camp="we">
+						<unit cnName="市民大刘" skillArr="State_AddMove" />
+						<unit cnName="市民小杜" aiOrder="followBodyAttack:市民大刘"/>
+					</unitOrder>
+				</unitG>
+				<eventG>
+					<group>
+						<event>
+							<order>sceneScale:1</order>
+							<order>recoverAllHeroHead</order>
+							<order>createUnit:weFly; r_birth</order>
+							<order>body:处决者; setXY:1718,434</order>
+							<order>say; startList:s0</order>
+						</event>
+						<!-- 添加玉晴 -->
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>createUnit:we1; rwe1</order>
+						</event>
+						<event>
+							<condition delay="0.1">bodyGap:less_350; p1:玉晴</condition>
+							<order>say; startList:s1</order>
+						</event>
+						<!-- 玉晴离开，大刘和小贾过来 -->
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>body:玉晴; followPoint:-220,598</order>
+							<order>body:玉晴; rangeLimit:close</order>
+							<order>createUnit:we2; rwe2</order>
+							<order>body:市民大刘; followPoint:571,598</order>
+						</event>
+						<event>
+							<condition delay="0.1">bodyGap:less_350; p1:市民大刘</condition>
+							<order>say; startList:sBroadcast</order>
+						</event>
+						<!-- 守卫来报 -->
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>say; startList:s3</order>
+						</event>
+						<!-- 市民争吵 -->
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>say; startList:s4</order>
+						</event>
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>task:now; complete</order>
+						</event>
+						<event>
+							<condition delay="1"></condition>
+							<order>level; win</order>
+						</event>
+					</group>
+				</eventG>
+			</level>
+			
+			<level name="mainLast2" cnName="阿禾的哥哥">
+				<sceneLabel>BeiDou</sceneLabel>
+				<!-- 掉落 -->
+				<info enemyLv="1" unitAddType="noAll" noPropsB="1" noTreasureB="1" noAIB="1" taskB="1"/>
+				<drop noB="1" noChargerBasinB="1" />
+
+				<unitG>
+					
+					<allDefault aiOrder="patrolGlobal" noSuperB="1"></allDefault>
+					<!-- 敌方 -->
+					<unitOrder id="enemy1">
+						<numberType>pro</numberType>
+						<unit cnName="古惑僵尸" num="2" skillArr="State_AddMove"/>
+						<unit cnName="利爪僵尸" num="1" skillArr="State_AddMove"/>
+						<unit cnName="伐木僵尸" num="1" skillArr="State_AddMove" />
+					</unitOrder>
+					<unitOrder id="we1" camp="we">
+						<unit cnName="阿伟" lifeMul="10" dieGotoState="stru"/>
+					</unitOrder>
+				</unitG>
+				<eventG>
+					<group>
+						<event>
+							<order>sceneScale:1</order>
+							<order>createUnit:we1; r_birth</order>
+							<order>setP1:阿伟</order>
+							<order>addWeather:blueRain; 2:60</order>
+						</event>
+						<event>
+							<condition delay="1"></condition>
+							<order>say; startList:s1</order>
+						</event>
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+						</event>
+						<!-- 僵尸施虐 -->
+						<event>
+							<condition></condition>
+							<order>createUnit:enemy1; r_topLong</order>
+							
+						</event>
+						<event>
+							<condition delay="2"></condition>
+							<order>say; startList:s2</order>
+							<order>body:阿伟; addSkill:State_AddMove</order>
+							<order>playMusic; music_face:suspense</order>
+						</event>
+						<event>
+							<condition doNumber="20" delay="5"></condition>
+							<order>createUnit:enemy1; r_topLong</order>
+						</event>
+					</group>
+					<group>
+						<!-- 死亡就完成任务 -->
+						<event>
+							<condition delay="0.1">bodyEvent:die; 阿伟</condition>
+							<order>task:now; complete</order>
+						</event>
+						<event>
+							<condition delay="1"></condition>
+							<order>level; win</order>
+						</event>
+					</group>
+				</eventG>
+			</level>
+			
+			<level name="mainLast3" cnName="大义与小义">
+				<sceneLabel>UplandEast</sceneLabel>
+				<!-- 掉落 -->
+				<info enemyLv="99" unitAddType="noAll" noPropsB="1" noTreasureB="1" noAIB="1" taskB="1" />
+				<drop noB="1" noChargerBasinB="1" />
+				<rectG>
+					<rect id="rwe1">1868,924,20,20</rect>
+				</rectG>
+				<unitG>
+					
+					<allDefault aiOrder="patrolGlobal" noSuperB="1"></allDefault>
+					<!-- 敌方 -->
+					<unitOrder id="we1" camp="we">
+						<unit cnName="本我" armsRange="consLeo" />
+					</unitOrder>
+					<unitOrder id="we2" camp="we">
+						<unit cnName="阿禾" aiOrder="followBody:本我"/>
+					</unitOrder>
+					<unitOrder id="we3" camp="we">
+						<unit cnName="雇佣兵" num="1" armsRange="yearSheep" />
+					</unitOrder>
+					<unitOrder id="weWenJie" camp="we">
+						<unit cnName="文杰表哥" num="1" armsRange="yearTiger" aiOrder="followBody:本我" skillArr="State_AddMoveValue6" />
+					</unitOrder>
+				</unitG>
+				<eventG>
+					<group>
+						<event>
+							<order>sceneScale:1</order>
+							<order>createUnit:we1; r_birth</order>
+							<order>body:本我;changeEquip:madya</order>
+							<order>body:本我;changeHead:Striker:head</order>
+							<order>setP1:本我</order>
+							<order>createUnit:we2; r3</order>
+							<order>createUnit:we3; rwe1</order>
+							<order>body:阿禾; movePoint:1134,984</order>
+							<order>playMusic; music_face:piano</order>
+						</event>
+						<event>
+							<condition delay="0.1">bodyGap:less_350; 本我:阿禾</condition>
+							<order>say; startList:s1</order>
+						</event>
+						<!-- 阿禾离开 -->
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>body:阿禾; followPoint:-220,984</order>
+							<order>body:阿禾; rangeLimit:close</order>
+						</event>
+						<!-- 雇佣兵对话 -->
+						<event>
+							<condition delay="2"></condition>
+							<order>say; startList:s2</order>
+						</event>
+						<!-- 表哥过来 -->
+						<event>
+							<condition delay="0.1">say:listOver</condition>
+							<order>createUnit:weWenJie; r_birth</order>
+						</event>
+						<event>
+							<condition delay="0.1">bodyGap:less_350; 本我:文杰表哥</condition>
+							<order>say; startList:s3</order>
+						</event>
+						<event>
+							<condition delay="2">say:listOver</condition>
+							<order>say; startList:s4</order>
+							<order>playMusic; music_face:suspense</order>
+						</event>
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>task:now; complete</order>
+							<order>level; showPointer:r_birth</order>
+						</event>
+					</group>
+				</eventG>
+			</level>
+			
+			<level name="mainLast4" cnName="本心">
+				<sceneLabel>UplandEast</sceneLabel>
+				<!-- 掉落 -->
+				<info enemyLv="99"  noTreasureB="1" noAIB="1" taskB="1" />
+				<drop noB="1"/>
+				<!-- 发兵集 -->
+				<rectG>
+					<rect id="e1">3054,1000,150,40</rect>
+					<rect id="rwe1">-101,587,20,20</rect>
+				</rectG>
+				<unitG>
+					<allDefault aiOrder="patrolGlobal" noSuperB="1"></allDefault>
+					<unitOrder id="enemy1">
+						<numberType>pro</numberType>
+						<unit cnName="古惑僵尸" num="2" dpsMul="15" lifeMul="100000000000" skillArr="YouthWolfHeroAngerAdd,onlyWeaponHurt1,meltFlamerPurgold,spellImmunityMax,summonShortLifeMax,State_AddMove"/>
+						<unit cnName="利爪僵尸" num="2" dpsMul="15" lifeMul="100000000000" skillArr="YouthWolfHeroAngerAdd,onlyWeaponHurt1,meltFlamerPurgold,spellImmunityMax,summonShortLifeMax,State_AddMove"/>
+						<unit cnName="伐木僵尸" num="2" dpsMul="15" lifeMul="100000000000" skillArr="YouthWolfHeroAngerAdd,onlyWeaponHurt1,meltFlamerPurgold,spellImmunityMax,summonShortLifeMax,State_AddMove" />
+					</unitOrder>
+					<unitOrder id="we2" camp="we">
+						<unit cnName="市民老杜" aiOrder="followBodyAttack:p1"/>
+						<unit cnName="市民小杜" aiOrder="followBodyAttack:市民老杜"/>
+					</unitOrder>
+				</unitG>
+				<eventG>
+					<group>
+						<event>
+							<order>sceneScale:1</order>
+							<order>recoverAllHeroHead</order>
+							<order>say; startList:s1</order>
+						</event>
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>playMusic; bossShow1:s2</order>
+						</event>
+						<event>
+							<condition></condition>
+							<order>createUnit:enemy1; e1</order>
+							
+						</event>
+						<event>
+							<condition doNumber="15" delay="3"></condition>
+							<order>createUnit:enemy1; e1</order>
+						</event>
+						<event>
+							<condition>liveEnemyNumber:less_1</condition>
+							<order>say; startList:s2</order>
+							<order>playMusic; music_face:leave</order>
+						</event>
+						<!-- 小杜、老杜出现 -->
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>createUnit:we2; rwe1</order>
+						</event>
+						<event>
+							<condition delay="0.1">bodyGap:less_350; 市民老杜:p1</condition>
+							<order>say; startList:s3</order>
+						</event>
+						<event>
+							<condition delay="0.5">say:listOver</condition>
+							<order>playMusic; music_face:descent</order>
+							<order>task:now; complete</order>
+							<order>level; showPointer:r_birth</order>
+						</event>
+					</group>
+				</eventG>
+			</level>
+			
+
+		</gather>
+		
+		<level name="mainLast1" cn="爬崖的僵尸">
+			<sayList name="s0">
+				<say target="我"><content>制毒师，检测结果怎么样？</content></say>
+				<say target="制毒师"><content>根据基因序列比对……</content></say>
+				<say target="制毒师"><content>绿岛的病毒和未来溪山爆发的病毒完全一致。</content></say>
+				<say target="我"><content>啊？</content></say>
+				<say target="文杰表哥"><content>病毒真的是我们从溪山带过去的？</content></say>
+				<say target="制毒师"><content>只能说可能性很高，但没法百分百确定。</content></say>
+				<say target="我"><content>唉……</content></say>
+				<say target="我"><content>现在我该怎么面对大陆上的市民们。</content></say>
+				<say target="小樱"><content>小白，你别这么灰心嘛。</content></say>
+			</sayList>
+			
+			<sayList name="s1">
+				<say target="我"><content>妈！你怎么在这儿？</content></say>
+				<say target="玉晴"><content>过来让妈看看，伤着没有？</content></say>
+				<say target="我"><content>真没事！</content></say>
+				<say target="玉晴"><content>就你嘴硬。</content></say>
+				<say target="玉晴"><content>看到你安全回来，我就放心了。我现在给你做口热饭。</content></say>
+			</sayList>
+			<sayList name="sBroadcast">
+				<say target="市民大刘"><content>队长！你们可算回来了！</content></say>
+				<say target="我"><content>怎么了？</content></say>
+				<say target="市民大刘"><content>收音机里突然收到一个从没见过的频段，信号强得邪门，全大陆应该都能收得到。</content></say>
+				<say target="市民大刘"><content>里面一直循环播放着一段语音。</content></say>
+				<say target="我"><content>什么内容？</content></say>
+				<say target="市民大刘"><content>大致就是说，大陆已经被一种超强的新型病毒笼罩，而病毒就是爆枪小队带来的。</content></say>
+				<say target="我"><content>有没有具体的细节？</content></say>
+				<say target="市民大刘"><content>他说，新型病毒源自于一只叫“噬原虫”的外星生物，那东西藏在你们归还的飞船里。</content></say>
+				<say target="市民大刘"><content>后来你们在绿岛把噬原虫杀了，它一死，病毒冲上云层，变成紫雨下遍大陆，淋到雨的僵尸和人类全都变异、发狂。</content></say>
+				<say target="市民大刘"><content>他最后还说……</content></say>
+				<say target="我"><content>说啥了？</content></say>
+				<say target="市民大刘"><content>他还说，高地上的人之所以没事，是你们给自己留了后路。你们只护着高地，不管大陆上人的死活。</content></say>
+				<say target="市民小杜"><content>我不相信这是真的。</content></say>
+				<say target="我"><content>噬原虫是我们杀的，病毒雨也是我们造成的。</content></say>
+				<say target="市民大刘"><content>啊！</content></say>
+				<say target="市民小杜"><content>真的啊？</content></say>
+				<say target="我"><content>但我们不知道噬原虫死后会生成病毒雨。</content></say>
+				<say target="我"><content>我们上绿岛，是因为我妈被他们抓了。他们拿我妈当筹码，一步步引诱我们杀掉了噬原虫。</content></say>
+				<say target="市民大刘"><content>他们是谁啊？</content></say>
+				<say target="文杰表哥"><content>绿岛上的血蟒军团。</content></say>
+				<say target="我"><content>确实是我们中了血蟒的计谋。</content></say>
+				
+				<say target="市民小杜"><content>原来是这样……</content></say>
+				<say target="市民大刘"><content>血蟒这是要把你们架在火上烤啊。</content></say>
+				<say target="制毒师"><content>我分析过新型病毒的样本，可以确定的是，中了新病毒的僵尸，会比以往狂暴得多，攻击性、耐力、反应都上了一个台阶。</content></say>
+				<say target="市民小杜"><content>那大陆上的幸存者怎么办？原本他们可能还可以躲一躲，现在估计就无处可藏了。</content></say>
+				<say target="市民大刘"><content>唉……</content></say>
+				<say target="市民小杜"><content>高地还安不安全啊？</content></say>
+			</sayList>
+			<sayList name="s3">
+				<say target="雇佣兵"><content>东侧陡坡出事了！</content></say>
+				<say target="雇佣兵"><content>一只僵尸顺着悬崖，硬生生爬到了高地边缘！</content></say>
+				<say target="我"><content>什么？！</content></say>
+				<say target="雇佣兵"><content>已经被哨兵射杀了，尸体就在崖边。可那东西爬崖的动作，就跟猴子一样灵活！</content></say>
+				<say target="制毒师"><content>这就是我最担心的，新型病毒会极大增强了僵尸的攀爬能力。</content></say>
+				<say target="雇佣兵"><content>目前来看，只有这么一只来犯的僵尸。我继续加强警戒！</content></say>
+			</sayList>	
+			<sayList name="s4">	
+				<say target="市民小杜"><content>僵尸都能爬上来了？！</content></say>
+				<say target="市民小杜"><content>这可怎么办？！</content></say>
+				<say target="市民小杜"><content>如果你们当初不去绿岛，可能就没这档事了……</content></say>
+				<say target="文杰表哥"><content>小白上绿岛，是为了救妈妈。换你们，亲人被人拿枪指着，你们能不去吗？</content></say>
+				<say target="市民小杜"><content>可是现在整个大陆甚至高地都跟着遭殃！</content></say>
+				<say target="市民小杜"><content>孰轻孰重，这分不清吗？</content></say>
+				<say target="市民大刘"><content>话不能这么说。当初高地是谁带我们建起来的？没有爆枪小队，我们早死在下面了。</content></say>
+				<say target="市民小杜"><content>建高地是一回事，把病毒招上来是另一回事！我一家子老小都在这上面呢！</content></say>
+				<say target="市民大刘"><content>账要算清楚，罪魁祸首是血蟒，不是小白。</content></say>
+				<say target="心零"><content>人家都把广播架到卫星上了，这是要让全大陆一起恨我们，吵有什么用。</content></say>
+				<say target="我"><content>对不起，是我没有考虑周全，给大家带来麻烦了。</content></say>
+				<say target="我"><content>这件事，我一定会负责到底的。</content></say>
+			</sayList>
+		</level>
+		<level name="mainLast2" cn="阿禾的哥哥">
+			<sayList name="s1">
+				<say target="阿伟"><content>刚才高地上还晴空万里，怎么现在下起雨了？</content></say>
+				<say target="阿伟"><content>这雨的颜色好奇怪啊。</content></say>
+				<say target="阿禾"><content>哥哥，你下山怎么不告诉我一声？</content></say>
+				<say target="阿伟"><content>我在高地上用望远镜看过了，北斗城没有僵尸，我要趁这空档找回你那台掌机。</content></say>
+				<say target="阿禾"><content>可是我刚刚听电台说，新型病毒正在大陆上蔓延……</content></say>
+				<say target="阿伟"><content>胡扯的吧？我没听说过什么新型病毒。</content></say>
+				<say target="阿伟"><content>没事，这里的僵尸很迟钝，它们跑不过我的。</content></say>
+				<say target="阿禾"><content>那你一定要小心点！</content></say>
+				<say target="阿伟"><content>放心吧！</content></say>
+			</sayList>
+			<sayList name="s2">
+				<say target="阿伟"><content>前面那些僵尸都是从哪来的？</content></say>
+				<say target="阿伟"><content>我以前怎么没见过？</content></say>
+				<say target="阿伟"><content>遭了！</content></say>
+			</sayList>
+		</level>
+		<level name="mainLast3" cn="大义与小义">
+			<sayList name="s1">
+				<say target="本我"><content>你哥哥的事，我非常抱歉！</content></say>
+				<say target="阿禾"><content>为什么不把他带回来？</content></say>
+				<say target="本我"><content>因为……他已经变成了那种东西……</content></say>
+				<say target="阿禾"><content>那也得把他带回来！</content></say>
+				<say target="本我"><content>即便能把他绑回来，但是他的身上全是病毒……</content></say>
+				<say target="阿禾"><content>害怕把病毒传染给高地上的人吗？</content></say>
+				<say target="本我"><content>是。</content></say>
+				<say target="阿禾"><content>现在知道害怕了？病毒不就是你带来的吗？</content></say>
+				<say target="本我"><content>确实是，但是……</content></say>
+				<say target="阿禾"><content>你为了你的亲人，能把整个大陆都搭进去。</content></say>
+				<say target="阿禾"><content>那我哥就不是我的亲人了吗？</content></say>
+				<say target="阿禾"><content>你凭什么能救你的家人，却要我哥变成僵尸……</content></say>
+				<say target="本我"><content>对不起！</content></say>
+				<say target="阿禾"><content>的确，换我是你，我也会像你那样做。</content></say>
+				<say target="阿禾"><content>但你现在不只是你妈妈的儿子！</content></say>
+				<say target="阿禾"><content>你的一举一动关乎高地乃至整个大陆的安危。</content></say>
+				<say target="阿禾"><content>你就必须大公无私！</content></say>
+				<say target="阿禾"><content>你就必须牺牲小义完成大义！</content></say>
+				<say target="阿禾"><content>否则，你就别做这个队长，别建什么高地！</content></say>
+				<say target="本我"><content>你……你说的对……</content></say>
+				<say target="阿禾"><content>现在说什么都没用了！</content></say>
+				<say target="阿禾"><content>我恨你！</content></say>
+			</sayList>
+			<sayList name="s2">
+				<say target="雇佣兵"><content>这是阿禾一时的气话，你别往心里去。</content></say>
+				<say target="本我"><content>我知道，但是她说的不无道理。</content></say>
+				<say target="本我"><content>刚踏上大陆那天，我其实只想证明自己。我妈说我不成器，我偏要混出个样子，给她看。</content></say>
+				<say target="本我"><content>打僵尸、打僵尸王、打亚瑟……我一遍遍告诉自己，我是在救这个大陆。</content></say>
+				<say target="本我"><content>可我心里，真这么想吗？</content></say>
+				<say target="本我"><content>还是我只是贪恋那种被人喊“英雄”、被所有人捧着的感觉？</content></say>
+				<say target="本我"><content>我心里有没有把人民放在第一位？</content></say>
+				<say target="本我"><content>我所做的一切，到底是私心，还是大义？连我自己，都分不清了。</content></say>
+				<say target="雇佣兵"><content>论迹不论心，想什么不重要，做什么才重要。</content></say>
+				
+				<say target="本我"><content>可是……</content></say>
+				<say target="本我"><content>我以为只要一直打下去，大陆就能回到从前。可结果呢？</content></say>
+				<say target="本我"><content>僵尸没少，反而越来越强。大陆上的人没救出来，到最后，大家只能龟缩在这一块高地上。</content></say>
+				<say target="雇佣兵"><content>你已经比亚瑟好上一百倍了。</content></say>
+				
+				<say target="本我"><content>亚瑟……</content></say>
+				<say target="本我"><content>换做他，他会不会比我做得更好？</content></say>
+				<say target="本我"><content>至少他不会为了一个人，赌上整个大陆吧。</content></say>
+				<say target="本我"><content>还是说，他当年也和我一样，只是一步一步，走到了那个位置？</content></say>
+				<say target="本我"><content>我想不明白。</content></say>
+			</sayList>
+			<sayList name="s3">
+				<say target="文杰表哥"><content>你怎么还在这？</content></say>
+				<say target="本我"><content>……表哥，这一切都是我的错。</content></say>
+				<say target="文杰表哥"><content>你哪有错？</content></say>
+				<say target="本我"><content>我感觉自己不配做这个队长。</content></say>
+				<say target="文杰表哥"><content>想什么呢？</content></say>
+				<say target="本我"><content>我想辞掉队长之位。</content></say>
+				<say target="文杰表哥"><content>我看你是饿了，先回去吃点东西吧。</content></say>
+			</sayList>
+			<sayList name="s4">
+				<say target="藏师将军"><content>不好，西坡出现大批新型僵尸！</content></say>
+				<say target="藏师将军"><content>你俩快过来！</content></say>
+				<say target="文杰表哥"><content>小白，僵尸都快糊我们脸上了，你还在这胡思乱想！</content></say>
+				<say target="本我"><content>我们马上过来！</content></say>
+				<say target="文杰表哥"><content>我去拿上我的装备。</content></say>
+			</sayList>
+		</level>
+		<level name="mainLast4" cn="本心">
+			<sayList name="s1">
+				<say target="我"><content>西坡刚清理完，东坡又来了。</content></say>
+				<say target="文杰表哥"><content>那批变异的僵尸还只能被副手伤害，真是棘手！</content></say>
+				<say target="雇佣兵"><content>越来越多的僵尸从东坡崖边爬上来了！</content></say>
+				<say target="雇佣兵"><content>数量……不计其数！</content></say>
+				<say target="p1"><content>放心吧，我们会守住的！</content></say>
+				<say target="p1"><content>你继续监控西坡的情况。</content></say>
+				<say target="雇佣兵"><content>是！</content></say>
+			</sayList>
+			<sayList name="s2">
+				<say target="p1"><content>终于清理完了！</content></say>
+				<say target="我"><content>只能说暂时安全，我们还是要时刻保持警戒。</content></say>
+				<say target="文杰表哥"><content>是的，队长！</content></say>
+				<say target="小樱"><content>遵命，队长！</content></say>
+				<say target="藏师将军"><content>好的，队长！</content></say>
+				<say target="心零"><content>听您的，队长！</content></say>
+				<say target="我"><content>你们这几个，怎么沆瀣一气……</content></say>
+				<say target="我"><content>辞去队长之事，可以以后再说。</content></say>
+				<say target="我"><content>但是我心里始终过不了这道坎。</content></say>
+				<say target="天鹰小美"><content>有什么过不去的？</content></say>
+				<say target="天鹰小美"><content>你去绿岛之前，可不知道血蟒的阴谋是让新型病毒传遍整个大陆。</content></say>
+				<say target="我"><content>如果我知道……</content></say>
+				<say target="我"><content>我也会选择去救妈妈。</content></say>
+				<say target="天鹰小美"><content>这不是人之常情吗？换谁都会这么做！</content></say>
+				<say target="我"><content>如果是亚瑟呢？</content></say>
+				<say target="我"><content>一边是自己的亲人，一边是整个大陆，换他会怎么选？</content></say>
+				<say target="天鹰小美"><content>你觉得他比你狠，也比你清醒，他一定能做出那个“对”的选择，是不是？</content></say>
+				<say target="我"><content>是。</content></say>
+				
+				<say target="天鹰小美"><content>任何人都可以有私心，小白。</content></say>
+				<say target="天鹰小美"><content>别去纠结自己心里装的是小义还是大义，那是别人贴的标签。你真正要做的，是看清自己的内心，然后遵循它。</content></say>
+				<say target="天鹰小美"><content>如果你心里装的是小义，却偏要装出一副大义凛然的样子，那叫虚伪。</content></say>
+				<say target="天鹰小美"><content>反过来，如果你心里真装着整个大陆，却被一点小事绊住脚、不敢往前走，那也不是你自己。</content></say>
+				<say target="天鹰小美"><content>你救了自己的妈妈，不丢人。只要你承认它，不拿“为了大陆”去骗自己，你就还是你。</content></say>
+				<say target="我"><content>也许我的本心，本来就没那么伟大呢？</content></say>
+				<say target="天鹰小美"><content>那就接受一个不伟大的自己。这，比装出来的伟大，诚实得多。</content></say>
+				<say target="天鹰小美"><content>亚瑟这一生最大的错，不是他有私心，是他后来不肯承认，还把私心，说成了天下苍生。</content></say>
+				<say target="天鹰小美"><content>我不希望看到你变成第二个他。</content></say>
+				
+				<say target="我"><content>我有点明白了。</content></say>
+			</sayList>
+			<sayList name="s3">
+				<say target="市民老杜"><content>队长，我把我儿子带来了，希望您能接受他的道歉。</content></say>
+				<say target="市民小杜"><content>队长，那天是我话说重了，实在对不住。</content></say>
+				<say target="我"><content>你说的没错，病毒确实是因为我才……</content></say>
+				<say target="市民老杜"><content>傻孩子，话不能这么说。</content></say>
+				<say target="市民老杜"><content>当初，也是你们把我们从大陆的险境里救上来的。</content></say>
+				<say target="市民小杜"><content>是的，没有爆枪小队，我们早就……</content></say>
+				<say target="我"><content>可是……</content></say>
+				<say target="市民老杜"><content>如果一个人连妈妈都不去救，那我们又怎么敢把性命托付给他？</content></say>
+				<say target="我"><content>是这样的？</content></say>
+				<say target="市民小杜"><content>没错！</content></say>
+				<say target="市民老杜"><content>我们信任你，不是因为你没有私心，是因为你在该站出来的时候，就会勇敢站出来了！就像今天一样！</content></say>
+				<say target="我"><content>非常感谢！</content></say>
+				
+				<say target="市民老杜"><content>以后不准你再说什么辞去队长之类的丧气话了。</content></say>
+				<say target="文杰表哥"><content>他不会了，如果再有僵尸来，我老弟还是第一个上。</content></say>
+				<say target="小樱"><content>这才是我认识的小白。</content></say>
+				<say target="藏师将军"><content>广播能让人相信一个谎言，可一起流过的血、一起守护过的人，骗不了人的。</content></say>
+				<say target="心零"><content>我相信小白以后不会再躲了！</content></say>
+				<say target="我"><content>谢谢你们的肯定，我今晚回去再好好想想。</content></say>
+				
+				<![CDATA[
+				<say target="市民老杜"><content>以后不准你再说什么辞去队长之类的丧气话。</content></say>
+				<say target="我"><content>好的，如果再有僵尸来，我照样第一个上。</content></say>
+				<say target="文杰表哥"><content>老弟，你又振作起来了！</content></say>
+				<say target="小樱"><content>这才是我认识的小白。</content></say>
+				<say target="心零"><content>熟悉的气氛又回来了！</content></say>
+				<say target="藏师将军"><content>广播能让人相信一个谎言，可一起流过的血、一起守护过的人民，骗不了人。</content></say>
+				<say target="我"><content>以后，我不会再躲了！</content></say>
+				]]>
+			</sayList>
+		</level>
+	</father>
+	<father name="enemySkill">
+		<skill>
+			<name>onlyWeaponHurt1</name>
+			<cnName>只受副手伤害</cnName><noSkillDodgeB>1</noSkillDodgeB><ignoreImmunityB>1</ignoreImmunityB><ignoreNoSkillB>1</ignoreNoSkillB>
+			<conditionType>passive</conditionType>
+			<condition>underAllHit</condition>
+			<target>me</target>
+			<addType>instant</addType>
+			<effectType>onlyWeapon</effectType>
+			<mul>0.01</mul>
+			<description>只受副手伤害</description>
+		</skill>
+	</father>
+	
+	
+	
+</data>

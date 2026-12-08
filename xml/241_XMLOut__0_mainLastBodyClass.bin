@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<data id="mainLast" cnName="主线完结" author="沃龙先生">
+	
+	
+	<father name="we">
+		<body shell="normal">
+			<name>DaLiu</name>
+			<cnName>市民大刘</cnName>
+			<raceType>human</raceType>
+			<swfUrl>swf/hero/DaLiu.swf</swfUrl>
+			<showLevel>9999</showLevel>
+			<!-- 图像 -->
+			<headPlayB>0</headPlayB>
+			<imgType>normal</imgType>
+			<imgArr>
+				stand,move,run
+				,die1
+				,__jumpUp,jumpUp,jumpUp__jumpDown,jumpDown,jumpDown__
+				,__fill1_Up,fill1_Up,fill1_Up__fill1_Down,fill1_Down,fill1_Down__die1
+				,stru,__stru
+			</imgArr>
+			<!-- 碰撞体积 -->
+			<hitRect>-12, -100, 24, 100</hitRect>
+			<!-- 运动 -->
+			<maxJumpNum>1</maxJumpNum>
+			<maxVx>6</maxVx>
+			<runStartVx>9</runStartVx>
+			<!-- 技能 -->
+			<skillArr></skillArr>
+		</body>
+		
+		
+		
+		<body shell="normal">
+			<name>LaoDu</name>
+			<cnName>市民老杜</cnName>
+			<raceType>human</raceType>
+			<swfUrl>swf/hero/LaoDu.swf</swfUrl>
+			<showLevel>9999</showLevel>
+			<!-- 图像 -->
+			<headPlayB>0</headPlayB>
+			<imgType>normal</imgType>
+			<imgArr>
+				stand,move,run
+				,die1
+				,__jumpUp,jumpUp,jumpUp__jumpDown,jumpDown,jumpDown__
+				,__fill1_Up,fill1_Up,fill1_Up__fill1_Down,fill1_Down,fill1_Down__die1
+				,stru,__stru
+			</imgArr>
+			<!-- 碰撞体积 -->
+			<hitRect>-12, -100, 24, 100</hitRect>
+			<!-- 运动 -->
+			<maxJumpNum>1</maxJumpNum>
+			<maxVx>5</maxVx>
+			<runStartVx>9</runStartVx>
+			<!-- 技能 -->
+			<skillArr></skillArr>
+		</body>
+		
+		<body shell="normal">
+			<name>XiaoDu</name>
+			<cnName>市民小杜</cnName>
+			<raceType>human</raceType>
+			<swfUrl>swf/hero/XiaoDu.swf</swfUrl>
+			<showLevel>9999</showLevel>
+			<!-- 图像 -->
+			<headPlayB>0</headPlayB>
+			<imgType>normal</imgType>
+			<imgArr>
+				stand,move,run
+				,die1
+				,__jumpUp,jumpUp,jumpUp__jumpDown,jumpDown,jumpDown__
+				,__fill1_Up,fill1_Up,fill1_Up__fill1_Down,fill1_Down,fill1_Down__die1
+				,stru,__stru
+			</imgArr>
+			<!-- 碰撞体积 -->
+			<hitRect>-12, -100, 24, 100</hitRect>
+			<!-- 运动 -->
+			<maxJumpNum>1</maxJumpNum>
+			<maxVx>5</maxVx>
+			<runStartVx>9</runStartVx>
+			<!-- 技能 -->
+			<skillArr></skillArr>
+		</body>
+		<body shell="normal">
+			<name>AWei</name>
+			<cnName>阿伟</cnName>
+			<raceType>human</raceType>
+			<swfUrl>swf/hero/AWei.swf</swfUrl>
+			<showLevel>9999</showLevel>
+			<!-- 图像 -->
+			<headPlayB>0</headPlayB>
+			<imgType>normal</imgType>
+			<imgArr>
+				stand,move,run
+				,die1
+				,__jumpUp,jumpUp,jumpUp__jumpDown,jumpDown,jumpDown__
+				,__fill1_Up,fill1_Up,fill1_Up__fill1_Down,fill1_Down,fill1_Down__die1
+				,stru,__stru
+			</imgArr>
+			<!-- 碰撞体积 -->
+			<hitRect>-12, -100, 24, 100</hitRect>
+			<!-- 运动 -->
+			<maxJumpNum>1</maxJumpNum>
+			<maxVx>7</maxVx>
+			<runStartVx>9</runStartVx>
+			<!-- 技能 -->
+			<skillArr></skillArr>
+		</body>
+		<body shell="normal">
+			<name>AHe</name>
+			<cnName>阿禾</cnName><sex>female</sex>
+			<raceType>human</raceType>
+			<swfUrl>swf/hero/AHe.swf</swfUrl>
+			<showLevel>9999</showLevel>
+			<!-- 图像 -->
+			<headPlayB>0</headPlayB>
+			<imgType>normal</imgType>
+			<imgArr>
+				stand,move
+				,die1
+				,__jumpUp,jumpUp,jumpUp__jumpDown,jumpDown,jumpDown__
+				,__fill1_Up,fill1_Up,fill1_Up__fill1_Down,fill1_Down,fill1_Down__die1
+				,stru,__stru
+			</imgArr>
+			<!-- 碰撞体积 -->
+			<hitRect>-12, -80, 24, 80</hitRect>
+			<!-- 运动 -->
+			<maxJumpNum>1</maxJumpNum>
+			<maxVx>5</maxVx>
+			<!-- 技能 -->
+			<skillArr></skillArr>
+		</body>
+		
+	</father>
+</data>

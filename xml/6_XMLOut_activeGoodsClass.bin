@@ -2,49 +2,87 @@
 <data>
 	<father name="pumpkin" cnName="活动币" priceType="pumpkin" labelArr="all"><!-- 2023年中秋 -->
 		<type>
-			<goods dataType="head" defineLabel="boomWorld" price="60000" buyLimitNum="1" />
-			<goods dataType="head" defineLabel="boomWorldDemo" price="20000" buyLimitNum="1" />
-			<goods dataType="base" defineLabel="anniCoin" price="100" 	buyLimitNum="200" fixedLimitB="1"/>
+			<goods dataType="parts" defineLabel="aiStopParts_1"   price="50000"  buyLimitNum="1" /><!-- AI迫近器 -->
+			<goods dataType="base" defineLabel="anniCoin" price="100" 	buyLimitNum="200" fixedLimitB="1"/><!-- 纪念币 -->
+			
+			<!-- ===== 增益食物 / 好感道具（按纪念币价 ×50） ===== -->
+			<![CDATA[
+			<goods defineLabel="whiteRose" price="150"  buyLimitNum="10" /><!-- 白色玫瑰（送小樱 +200 好感） -->	
+			]]>
+		
+			<goods defineLabel="lily" price="1000"  buyLimitNum="10" /><!-- 白色玫瑰（送小樱 +200 好感） -->
+			<goods defineLabel="moonCake"  price="1500" buyLimitNum="1" /><!-- 月饼（关卡内攻击 +100%） -->
+			<goods defineLabel="tangyuan"  price="1000" buyLimitNum="1" /><!-- 汤圆（关卡内攻击 +100%） -->
+			<goods defineLabel="jiaozi"    price="1000" buyLimitNum="1" /><!-- 饺子（关卡内无敌） -->
+			<goods defineLabel="nineCake"  price="1000" buyLimitNum="1" /><!-- 九层糕（关卡内射速 +100%） -->
 			<![CDATA[
 			
 			<goods dataType="fashion" inBagType="equip" defineLabel="pumpkinHead" price="5000" buyLimitNum="1" />
 			<goods defineLabel="bagGridCard" price="500" 			buyLimitNum="6" />
+			
+			<goods defineLabel="demonSpreadCard" price="300" 			buyLimitNum="5" /><!-- 修罗散射卡 -->
+			<goods defineLabel="superSpreadCard" price="300" 			buyLimitNum="5" /><!-- 超级散射卡 -->
+			<goods defineLabel="bigHurtCard" price="300" 			buyLimitNum="5" /><!-- 巨伤卡 -->
+			<goods defineLabel="profiStamp" price="500" 			buyLimitNum="5" /><!-- 技能熟练卡 -->
+			
+			
+			<goods defineLabel="rarePartsChest" price="300" buyLimitNum="5" /><!-- 稀零箱 -->
+			
+			<goods defineLabel="yaGem" price="300" buyLimitNum="10" /><!-- 氩晶 -->
+			<goods defineLabel="doubleArmsCard" price="200" 			buyLimitNum="5" /><!-- 双倍武器掉率卡 -->
+			<goods defineLabel="doubleEquipCard" price="200" 			buyLimitNum="5" /><!-- 双倍装备掉率卡 -->
+			<goods defineLabel="doubleMaterialsCard" price="200" 			buyLimitNum="5" /><!-- 双倍材料掉率卡 -->
+			<goods defineLabel="highVehicleCard" price="200" buyLimitNum="5" /><!-- 神车卡片 -->
+			<goods defineLabel="highPetCard" price="200" buyLimitNum="5" /><!-- 神宠卡片 -->
+			
 			]]>
-			<goods defineLabel="demonSpreadCard" price="300" 			buyLimitNum="5" />
-			<goods defineLabel="superSpreadCard" price="300" 			buyLimitNum="5" />
-			<goods defineLabel="bigHurtCard" price="300" 			buyLimitNum="5" />
-			<goods defineLabel="profiStamp" price="500" 			buyLimitNum="5" />
 			
-			<goods defineLabel="doubleArmsCard" price="200" 			buyLimitNum="10" />
-			<goods defineLabel="doubleEquipCard" price="200" 			buyLimitNum="10" />
-			<goods defineLabel="doubleMaterialsCard" price="200" 			buyLimitNum="10" />
 			
-			<goods defineLabel="rarePartsChest" price="300" buyLimitNum="5" />
-			<goods defineLabel="yaGem" price="300" buyLimitNum="20" />
-			<goods defineLabel="yaRock" price="300" buyLimitNum="30" />
-			<goods defineLabel="yaStone" price="300" buyLimitNum="15" />
-			<goods defineLabel="demBall" price="200" buyLimitNum="25" />
-			<goods defineLabel="madheart" price="200" buyLimitNum="20" />
-			<goods defineLabel="demStone" price="200" buyLimitNum="25" />
-			<goods defineLabel="arenaChest" price="400" 			buyLimitNum="10" />
-			<goods defineLabel="zodiacCash" price="200" 			buyLimitNum="20" />
 			
-			<goods defineLabel="partsChest87" price="1000" buyLimitNum="3" />
-			<goods defineLabel="partsChest84" price="400" buyLimitNum="4" />
+			<goods defineLabel="yaRock" price="300" buyLimitNum="20" /><!-- 氩岗岩 -->
+			<goods defineLabel="yaStone" price="300" buyLimitNum="10" /><!-- 氩石 -->
+			<goods defineLabel="demBall" price="200" buyLimitNum="15" /><!-- 万能球 -->
+			<goods defineLabel="madheart" price="200" buyLimitNum="50" /><!-- 战神之心 -->
+			<goods defineLabel="demStone" price="200" buyLimitNum="15" /><!-- 无双水晶 -->
+			<goods defineLabel="arenaChest" price="400" 			buyLimitNum="5" /><!-- 竞技宝箱 -->
+			<goods defineLabel="zodiacCash" price="200" 			buyLimitNum="20" /><!-- 万能生肖碎片 -->
 			
-			<goods defineLabel="highVehicleCard" price="200" buyLimitNum="5" />
-			<goods defineLabel="highPetCard" price="200" buyLimitNum="5" />
+			<goods defineLabel="partsChest87" price="1000" buyLimitNum="3" /><!-- 87级零件箱 -->
+			<goods defineLabel="partsChest84" price="400" buyLimitNum="4" /><!-- 84级零件箱 -->
 			
-			<goods defineLabel="pianoGun" price="200" buyLimitNum="20" />
-			<goods defineLabel="yearSnake" price="100" buyLimitNum="20" />
-			<goods defineLabel="yearPig" price="100" buyLimitNum="20" />
-			<goods defineLabel="yearMonkey" price="100" buyLimitNum="20" />
-			<goods defineLabel="yearRabbit" price="100" buyLimitNum="20" />
-			<goods defineLabel="yearMouse" price="100" buyLimitNum="20" />
-			<goods defineLabel="yearCattle" price="100" buyLimitNum="20" />
-			<goods defineLabel="yearDog" price="100" buyLimitNum="20" />
-			<goods defineLabel="allBlackCash" price="100" num="3" buyLimitNum="400"/>
-			<goods defineLabel="allBlackEquipCash" price="100" num="3" buyLimitNum="400"/>
+			
+			<goods defineLabel="pianoGun" price="200" buyLimitNum="10" /><!-- 弦音碎片 -->
+			<goods defineLabel="yearSnake" price="100" buyLimitNum="10" /><!-- 巳蛇碎片 -->
+			<goods defineLabel="yearPig" price="100" buyLimitNum="10" /><!-- 亥猪碎片 -->
+			<goods defineLabel="yearMonkey" price="100" buyLimitNum="10" /><!-- 申猴碎片 -->
+			<goods defineLabel="yearRabbit" price="100" buyLimitNum="10" /><!-- 卯兔碎片 -->
+			<goods defineLabel="yearMouse" price="100" buyLimitNum="10" /><!-- 子鼠碎片 -->
+			<goods defineLabel="yearCattle" price="100" buyLimitNum="10" /><!-- 丑牛碎片 -->
+			<goods defineLabel="yearDog" price="100" buyLimitNum="10" /><!-- 戌狗碎片 -->
+			<goods defineLabel="yearHourse"  price="50"  buyLimitNum="10" /><!-- 午马碎片（1元） -->
+			
+			<goods defineLabel="allBlackCash" price="100" num="3" buyLimitNum="300"/><!-- 神武碎片 -->
+			<goods defineLabel="allBlackEquipCash" price="100" num="3" buyLimitNum="300"/><!-- 神护碎片 -->
+
+			
+			<!-- ===== 宠物图鉴（1 元 → 50） ===== -->
+			<goods defineLabel="PetBoomSkullBook"  price="50" buyLimitNum="30" /><!-- 爆骷S图鉴 -->
+			<goods defineLabel="PetIronChiefBook" price="50" buyLimitNum="30" /><!-- 冥王图鉴 -->
+			<goods defineLabel="PetLakeBook"      price="50" buyLimitNum="30" /><!-- 雷斯图鉴 -->
+
+			<!-- ===== 技能石 / 进化晶（按整包价 ×50，num 必须照抄） ===== -->
+			<goods defineLabel="skillStone"   price="5"  buyLimitNum="2000" /><!-- 超能石×50（1元/50个） -->
+			<goods defineLabel="godStone"     price="15" buyLimitNum="1000" /><!-- 神能石×30（2元/30个） -->
+			<goods defineLabel="converStone"  price="20" buyLimitNum="1000" /><!-- 转化石×25（2元/25个） -->
+			<goods defineLabel="armsRadium"   price="20"  buyLimitNum="500" /><!-- 镭晶×10（1元/10个） -->
+			<goods defineLabel="armsTitanium" price="20"  buyLimitNum="500" /><!-- 钛晶×10（1元/10个） -->
+
+			<!-- ===== 宝石箱（无元价，按内含宝石 1元/2个 估值） ===== -->
+			<goods defineLabel="armsGemChest"  price="50" buyLimitNum="100" /><!-- 武器宝石箱（随机1颗武器宝石） -->
+			<goods defineLabel="equipGemChest" price="50" buyLimitNum="100" /><!-- 装备宝石箱（随机1颗装备宝石） -->
+
+			
+
 		</type>
 		
 		

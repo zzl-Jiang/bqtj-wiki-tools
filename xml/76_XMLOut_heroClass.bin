@@ -691,7 +691,7 @@
 			<skillArr>poisonousFog_hero_5,charm_hero_1</skillArr>
 			<oneAiLabel>sniper</oneAiLabel>
 			<extraAIClassLabel>Hero_AIExtra</extraAIClassLabel>
-			<studyCnNameArr>吞噬,魅惑,先锋盾,电离折射,毒雾,腐毒浸染,疫病爆发,毒沼,万毒共鸣,沉默,馈赠</studyCnNameArr>
+			<studyCnNameArr>吞噬,魅惑,先锋盾,电离折射,毒雾,腐毒浸染,疫病爆发,毒沼,万毒共鸣,沉默,馈赠,防毒面具</studyCnNameArr>
 			<addMoreText>完成支线任务“腐毒”后可出战</addMoreText>
 			<moreD dpsMul="0.85" underHurtMul="0.4" studySkillLvAdd="41" firstLv="99" />
 			<!-- 攻击数据，【已经链接到了movieLink】 -->

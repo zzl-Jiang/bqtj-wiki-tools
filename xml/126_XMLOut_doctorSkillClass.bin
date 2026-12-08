@@ -48,7 +48,30 @@
 					<addType>instant</addType>
 					<effectType>venomCoatUnder</effectType><effectFather>role</effectFather>
 				</skill>
-
+		<![CDATA[防毒面具]]>
+		<skill>
+			<name>antiPoison</name><iconUrl>SkillIcon/antiPoison</iconUrl><noNeedEquipB>1</noNeedEquipB>
+			<cnName>防毒面具</cnName><ignoreNoSkillB>1</ignoreNoSkillB><ignoreImmunityB>1</ignoreImmunityB><noSkillDodgeB>1</noSkillDodgeB>
+			<changeText>受到毒的伤害降低[mul]</changeText>
+			<conditionType>passive</conditionType>
+			<condition>underAllHit</condition>
+			<target>me</target>
+			<addType>instant</addType>
+			<effectType>antiPoison</effectType><effectFather>role</effectFather>
+			<description>受到毒的伤害降低[mul]。</description>
+			<growth>
+				<skill><mul>0.1</mul></skill>
+				<skill><mul>0.2</mul></skill>
+				<skill><mul>0.3</mul></skill>
+				<skill><mul>0.4</mul></skill>
+				<skill><mul>0.5</mul></skill>
+				<skill><mul>0.6</mul></skill>
+				<skill><mul>0.7</mul></skill>
+				<skill><mul>0.8</mul></skill>
+				<skill><mul>0.9</mul></skill>
+				<skill><mul>1</mul></skill>
+			</growth>
+		</skill>
 		<![CDATA[腐毒爆发 主动]]>
 		<skill>
 			<name>plagueBurst</name>
