@@ -46,6 +46,22 @@
 			<valueString>r1</valueString>
 			<description>。</description>
 		</skill>
+		
+		
+		
+		
+		<skill><!-- 限制 -->
+			<name>winterWine</name>
+			<cnName>冬酿酒</cnName><ignoreImmunityB>1</ignoreImmunityB><noSkillDodgeB>1</noSkillDodgeB><everNoClearB>1</everNoClearB>
+			<conditionType>active</conditionType>
+			<target>me</target>
+			<addType>state</addType>
+			<effectType>cdSpeed</effectType>
+			<mul>3</mul>
+			<duration>1</duration>
+			<stateEffectImg name="FoggyShakeHit_state"/>
+			<description>使用后增加[mul-1]的技能冷却回复速度。</description>
+		</skill>
 	</father>
 		
 </data>

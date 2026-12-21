@@ -27,6 +27,7 @@
 				<skill><duration>5</duration></skill>
 				<skill><duration>7</duration></skill>
 				<skill><duration>8.5</duration></skill>
+				<skill><duration>10</duration></skill>
 			</growth>
 		</skill>
 		
@@ -95,8 +96,9 @@
 				<skill><duration>3.1</duration></skill>
 				<skill><duration>3.3</duration></skill>
 				<skill><duration>3.6</duration></skill>
-				<skill><duration>3.6</duration><linkArr>earthquake_link</linkArr><changeText>同时降低目标10%的防御力</changeText><description>释放一次强烈地震，使周围[range]码内的所有敌人进入眩晕状态，同时降低目标10%的防御力，持续[duration]秒。</description></skill>
-				<skill><duration>3.6</duration><ignoreImmunityB>1</ignoreImmunityB><linkArr>earthquake_link</linkArr><changeText>眩晕无视技能免疫</changeText><description>释放一次强烈地震，使周围[range]码内的所有敌人进入眩晕状态（无视技能免疫），同时降低目标10%的防御力，持续[duration]秒。</description></skill>
+				<skill><duration>4.1</duration><linkArr>earthquake_link</linkArr><changeText>同时降低目标10%的防御力</changeText><description>释放一次强烈地震，使周围[range]码内的所有敌人进入眩晕状态，同时降低目标10%的防御力，持续[duration]秒。</description></skill>
+				<skill><duration>5</duration><ignoreImmunityB>1</ignoreImmunityB><linkArr>earthquake_link</linkArr><changeText>眩晕无视技能免疫</changeText><description>释放一次强烈地震，使周围[range]码内的所有敌人进入眩晕状态（无视技能免疫），同时降低目标10%的防御力，持续[duration]秒。</description></skill>
+				<skill><duration>7</duration><ignoreImmunityB>1</ignoreImmunityB><noBeClearB>1</noBeClearB><linkArr>earthquake_link</linkArr><changeText>持续时间：[duration]秒{n}状态不会被清除</changeText><description>释放一次强烈地震，使周围[range]码内的所有敌人进入眩晕状态（无视技能免疫），同时降低目标10%的防御力，持续[duration]秒。</description></skill>
 			</growth>
 		</skill>
 						<skill cnName="地震-使目标防御力降低"><!-- 生存-主动 -->
@@ -135,14 +137,15 @@
 			<description>释放技能后，释放者在5秒之内释放出50颗跟踪弹，每颗跟踪弹的伤害为释放者当前武器面板战斗力的[mul]。</description>
 			<growth>
 				<skill><mul>0.20</mul></skill>
-				<skill><mul>0.33</mul></skill>
-				<skill><mul>0.46</mul></skill>
-				<skill><mul>0.59</mul></skill>
-				<skill><mul>0.72</mul></skill>
-				<skill><mul>1.00</mul></skill>
-				<skill><mul>2.00</mul></skill>
-				<skill><mul>2.30</mul></skill>
-				<skill><mul>2.60</mul></skill>
+				<skill><mul>0.35</mul></skill>
+				<skill><mul>0.5</mul></skill>
+				<skill><mul>0.7</mul></skill>
+				<skill><mul>1</mul></skill>
+				<skill><mul>1.5</mul></skill>
+				<skill><mul>2</mul></skill>
+				<skill><mul>3</mul></skill>
+				<skill><mul>5</mul></skill>
+				<skill><mul>10</mul></skill>
 			</growth>
 		</skill>
 		
@@ -179,13 +182,14 @@
 				<skill><obj>"cnName":"闪电塔","num":1,"lifeMul":1,"dpsMul":18,"maxNum":1,"cx":0,"cy":-30,"mulByFatherB":true,"existB":false</obj></skill>
 				<skill><obj>"cnName":"闪电塔","num":1,"lifeMul":1,"dpsMul":27,"maxNum":1,"cx":0,"cy":-30,"mulByFatherB":true,"existB":false</obj></skill>
 				<skill><obj>"cnName":"闪电塔","num":1,"lifeMul":1,"dpsMul":36,"maxNum":1,"cx":0,"cy":-30,"mulByFatherB":true,"existB":false</obj></skill>
+				<skill><obj>"cnName":"闪电塔","num":1,"lifeMul":1,"dpsMul":50,"maxNum":1,"cx":0,"cy":-30,"mulByFatherB":true,"existB":false,"skillArr":["lightningTowerAddHurt"]</obj><description>召唤出一座闪电塔给周围200码的队友增伤20%，同时每隔1秒自动攻击周围的敌人。伤害值为召唤人当前武器面板战斗力的[obj.dpsMul]倍，闪电塔[duration]秒后消失。</description></skill>
 			</growth>
 		</skill>
 		<skill index="0" name="能量外壳"><!-- 生存-主动 -->
 			<name>energyShield</name>
 			<cnName>能量外壳</cnName>
 			<!--英雄技能属性------------------------------------------------------------ -->
-			<cd>50</cd>
+			<cd>40</cd>
 			<changeText>持续时间：[duration]秒{n}作用范围：[range]码</changeText>
 			<!--触发条件与目标------------------------------------------------------------ -->
 			<conditionType>active</conditionType>
@@ -198,9 +202,11 @@
 			<effectType>energyShield</effectType>
 			<duration>1</duration>
 			<range>500</range>
+			<secMul>0</secMul>
 			<!--图像------------------------------------------------------------ -->
 			<meEffectImg soundUrl="sound/energyShield"></meEffectImg>
 			<stateEffectImg con="add">skillEffect/energyShield</stateEffectImg>
+			<otherEffectImg name="groupLightMadFly_target"/>
 			<description>使周围[range]码内的友方单位获得能量外壳，能量外壳能抵挡任何伤害。持续[duration]秒。</description>
 			<!-- 技能各等级 ------------------------------------------------------------ -->
 			<growth>
@@ -213,6 +219,7 @@
 				<skill><duration>4.4</duration><range>2000</range></skill>
 				<skill><duration>4.8</duration><range>2000</range></skill>
 				<skill><duration>5.2</duration><range>99999</range></skill>
+				<skill><secMul>1</secMul><duration>5.2</duration><range>99999</range><changeText>补充[secMul]生命值</changeText><description>使周围[range]码内的友方单位获得[secMul]生命值的补充，并获得能量外壳，能量外壳能抵挡任何伤害。持续[duration]秒。</description></skill>
 			</growth>
 		</skill>
 		
@@ -230,7 +237,7 @@
 			<target>me,range,enemy</target>
 			<!--效果------------------------------------------------------------ -->
 			<addType>state</addType>
-			<effectType>moveSpeedNoReduce</effectType>
+			<effectType>electricDevicer</effectType>
 			<duration>2</duration>
 			<value>0</value>
 			<mul>0</mul>
@@ -252,7 +259,8 @@
 				<skill><duration>5.5</duration></skill>
 				<skill><duration>6</duration></skill>
 				<skill><duration>7</duration></skill>
-				<skill><duration>8</duration></skill>
+				<skill><duration>9</duration></skill>
+				<skill><duration>11</duration><stateEffectImg2 name="upElectric"/><changeText>持续时间：[duration]秒{n}使敌人无法瞬移{n}无视技能免疫</changeText><ignoreImmunityB>1</ignoreImmunityB><description>向大地释放强大的电流，使地图上的所有敌人无法移动和瞬移，持续[duration]秒。此效果不会被净化技能净化。</description></skill>
 			</growth>
 		</skill>
 		
@@ -730,6 +738,22 @@
 			<description></description>
 		</skill>
 		
+		<skill>
+			<name>lightningTowerAddHurt</name>
+			<cnName>闪电塔光环</cnName>
+			<conditionType>passive</conditionType>
+			<condition>interval</condition>
+			<target>me,range,we</target>
+			
+			<addType>state</addType>
+			<effectType>addAllHurtMul</effectType>
+			<mul>1.2</mul>
+			<duration>1</duration>
+			<range>200</range>
+			
+			<stateEffectImg partType="2hand" con="add" raNum="30" followPartRaB="1">skillEffect/trueshot_enemy</stateEffectImg>
+			<description>周围200码以内的我方单位被动提升[mul-1]的攻击力。</description>
+		</skill>
 		
 		
 	</father>

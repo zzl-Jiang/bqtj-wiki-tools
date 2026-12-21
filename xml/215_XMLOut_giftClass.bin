@@ -61,6 +61,22 @@
 		
 	</other>
 	<activity><!-- 活动 -->
+	
+	
+		<one codeExchangeId="38116" name="shengdan26_12" cnName="圣诞礼包" startTime="2026-12-25 00:00:00">
+			<codeUrl>https://my.4399.com/forums/thread-64640477</codeUrl>
+			<gift>things;bossCardStamp;10</gift>
+			<gift>base;partsCoin;20</gift>
+			<gift>things;bloodStone;100</gift>
+			<gift>things;strengthenStone;100</gift>
+			<gift>things;strengthenDrug;200</gift>
+			<gift>things;madheart;40</gift>
+			<gift>base;wilderKey;3</gift>
+			<gift>things;rarePartsChest;5</gift>
+
+		</one>
+	
+	
 		<![CDATA[
 		<one codeExchangeId="38068" name="wansheng26_10" cnName="万圣节礼包" startTime="2026-10-29 00:00:00">
 			<codeUrl>https://my.4399.com/forums/thread-64622516</codeUrl>

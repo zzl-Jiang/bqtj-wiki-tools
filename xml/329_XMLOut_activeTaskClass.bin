@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <data>
 	<![CDATA[不用的活动可以直接删除，每次加载存档系统会清理没有定义的任务的。]]>
+	
+	
 	<father name="active" cnName="活动"  dayNum="1" buyNum="0" autoUnlockByLevelB="1">
 		
-		
+		<task name="newYearBlessing" cnName="新年祝福语" uiShowTime="999999" lv="99" unlockLv="1" levelIsTaskLvB="1">
+			<openD start="2026-12-22" end="2027-1-3 23:59:59"/>
+			<shortText>引爆超过200颗子弹绘制而成的祝福语。</shortText>
+			<uiConditionText>引爆超过200颗子弹绘制而成的祝福语。</uiConditionText>
+			<description>用荧光笔武器写下祝福语，至少用掉200颗弹药，并且引爆。按下副手键，可擦掉鼠标区域的子弹；按下装置键，可引爆在场所有子弹。</description>
+			<!-- 地图 -->
+			<worldMapId>Hospital5</worldMapId>
+			<levelId>activeTask/newYearBlessing</levelId>
+			<diff>1</diff>
+			<gift>base;wilderKey;2</gift>
+			<gift>base;anniCoin;20</gift>
+			<gift>base;tenCoin;10</gift>
+			<gift>things;ghostStone;2</gift>
+			<gift>things;dongLing;30</gift>
+		</task>
+		<![CDATA[
 		<task name="spurtingLingTask" cnName="横扫体验卡" uiShowTime="999999" lv="70" unlockLv="0" moreKillEnemyNumIsMe="1" levelIsTaskLvB="1" tempLvB="1">
 			<openD start="2026-4-23" end="2026-5-5" />
 			<conditionText>僵尸 [nowNum]/[num]</conditionText>
@@ -82,7 +99,7 @@
 			</growth>
 				
 		</task>
-		
+		]]>
 		<![CDATA[
 		<task name="screwBall26" cnName="电球的试炼" uiShowTime="999999" lv="99" unlockLv="30" moreKillEnemyNumIsMe="1" levelIsTaskLvB="1" tempLvB="1">
 			<openD start="2026-3-23" end="2026-4-6 23:59:59"/>
@@ -358,21 +375,7 @@
 		
 		]]>
 		<![CDATA[
-		<task name="newYearBlessing" cnName="新年祝福语" uiShowTime="999999" lv="99" unlockLv="1" levelIsTaskLvB="1">
-			<openD start="2025-12-22" end="2026-1-3 23:59:59"/>
-			<shortText>引爆超过200颗子弹绘制而成的祝福语。</shortText>
-			<uiConditionText>引爆超过200颗子弹绘制而成的祝福语。</uiConditionText>
-			<description>用荧光笔武器写下祝福语，至少用掉200颗弹药，并且引爆。按下副手键，可擦掉鼠标区域的子弹；按下装置键，可引爆在场所有子弹。</description>
-			<!-- 地图 -->
-			<worldMapId>Hospital5</worldMapId>
-			<levelId>activeTask/newYearBlessing</levelId>
-			<diff>1</diff>
-			<gift>base;wilderKey;2</gift>
-			<gift>base;anniCoin;20</gift>
-			<gift>base;tenCoin;10</gift>
-			<gift>things;ghostStone;2</gift>
-			<gift>things;highlighter;10</gift>
-		</task>
+		
 		
 		<task name="bossTask25_10" cnName="氩星贪吃蛇" uiShowTime="999999" lv="99" unlockLv="40" moreKillEnemyNumIsMe="1" levelIsTaskLvB="1">
 			<openD tk="PrisonFirst_wolf" start="2025-9-28" end="2025-10-8 23:59:59"/>

@@ -136,7 +136,7 @@
 			<secMul>5</secMul>
 			<duration>0.3</duration>
 			<stateEffectImg name="armsSpeed_jie"/>
-			<description>增加所有武器[mul-1]的射速。对看门狗、斩之使者额外造成[secMul-1]的伤害。{font color='#00FF00'}14级无需装备技能也会有技能效果。{/font}</description>
+			<description>增加所有武器[mul-1]的射速。场上有敌人看门狗、斩之使者时，还会额外增伤[secMul-1]。{font color='#00FF00'}14级无需装备技能也会有技能效果。{/font}</description>
 			<!-- 技能各等级 ------------------------------------------------------------ -->
 			<growth>
 				<skill><mul>1.10</mul></skill>

@@ -102,6 +102,7 @@
 		<body name="clearUnionPKRecord" cnName="清除军队竞技场战绩"/>
 		<body name="checkUnionList" cnName="检测军队vip情况" input="str"  string="1,10" inputTitle="页码,每页多少项 或者直接输入军队id"/>
 		<body name="checkUserData" cnName="检测个人vip情况" input="str"  string="0_0" inputTitle="输入uid_index"/>
+		<body name="moneyDonation" cnName="黄金贡献" input="num"  inputTitle="输入黄金数额"/>
 	</father>
 	<father name="level" cnName="关卡">
 		<body name="unlockGoto" cnName="解锁地图到" input="str"  string="星谷之巅"/>

@@ -2571,7 +2571,7 @@
 			<gift>things;yaGem;5</gift>
 		</task>
 		
-		<task name="finalChoice" cnName="最后的抉择（大结局倒计时）" lv="99" unlockLv="30">
+		<task name="finalChoice" cnName="最后的抉择" lv="99" unlockLv="30">
 			<shortText></shortText>
 			<uiConditionText></uiConditionText>
 			<description>新型病毒正以惊人的速度在扩散……高地上，爆枪小队挡住了最凶猛的一波僵尸潮，他们依然是英雄；可在大陆，他们却已经成了罪人。如果你是主角，你该如何面对？请做出选择！</description>

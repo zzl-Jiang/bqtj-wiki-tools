@@ -219,10 +219,11 @@
 			
 			
 			<![CDATA[女性]]>
-			<image name="wangShu" cnName="望舒时装" hd="1" sex="female" composeMustNum="360">
-			</image>
-			<image name="toxwitch" cnName="桃巫皮肤" hd="1" sex="female" mp4Arr="toxwitch1">
-			</image>
+			<image name="wangShu" cnName="望舒时装" hd="1" sex="female" composeMustNum="360"></image>
+			
+			<image name="toxwitch" cnName="桃巫皮肤" hd="1" sex="female" mp4Arr="toxwitch1"></image>
+			<image name="dongLing" cnName="冬铃皮肤" hd="2" sex="female" life="90" composeMustNum="360"></image>
+			
 			<image name="xiaoXiang" cnName="小香时装" sex="female">
 				<addObjJson>{'dpsAll':0.18,'lifeAll':0.30}</addObjJson>
 			</image>

@@ -1657,6 +1657,15 @@
 		
 	</father>	
 	<father name="props" cnName="活动道具" smeltType="festival">
+		<things cnName="冬酿酒">
+			<name>winterWine</name><addDropDefineB>1</addDropDefineB>
+			<cnName>冬酿酒</cnName>
+			<iconUrl>ThingsIcon/winterWine</iconUrl><!-- 技能图标 -->
+			<stateD skill="winterWine" time="120" gamingB="1"/>
+			<description>使用后将提升3倍的技能回复速度（99级主线任务、军队竞技场无效），持续2分钟。</description>
+			<loveD num="0"/>
+			<smeltD grade="-1" addType="" price="20"  maxNum="1"/>
+		</things>
 		<things cnName="月饼">
 			<name>moonCake</name><addDropDefineB>1</addDropDefineB>
 			<cnName>月饼</cnName>

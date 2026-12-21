@@ -185,7 +185,14 @@
 			<description>表哥忠诚度到达一定时可获得。</description>
 			<smeltD grade="-1"/>
 		</things>
-		
+		<things>
+			<name>dongLing</name>
+			<cnName>冬铃皮肤碎片</cnName>
+			<btnList>compose</btnList>
+			<iconUrl>dongLing/chip</iconUrl><!-- 技能图标 -->
+			<description>参加元旦、圣诞活动获得。</description>
+			<smeltD grade="-1"/>
+		</things>
 		<things>
 			<name>fuGuang</name><addDropDefineB>1</addDropDefineB>
 			<cnName>扶光时装碎片</cnName>

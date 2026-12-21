@@ -219,6 +219,10 @@
 							<order>task:now; complete</order>
 							<order>level; showPointer:r_birth</order>
 						</event>
+						<event>
+							<condition delay="3"></condition>
+							<order>level; win</order>
+						</event>
 					</group>
 				</eventG>
 			</level>
@@ -226,7 +230,7 @@
 			<level name="mainLast4" cnName="本心">
 				<sceneLabel>UplandEast</sceneLabel>
 				<!-- 掉落 -->
-				<info enemyLv="99"  noTreasureB="1" noAIB="1" taskB="1" />
+				<info enemyLv="99"  noTreasureB="1" allMoreB="1"  noAIB="1" taskB="1" />
 				<drop noB="1"/>
 				<!-- 发兵集 -->
 				<rectG>
@@ -285,6 +289,10 @@
 							<order>playMusic; music_face:descent</order>
 							<order>task:now; complete</order>
 							<order>level; showPointer:r_birth</order>
+						</event>
+						<event>
+							<condition delay="3"></condition>
+							<order>level; win</order>
 						</event>
 					</group>
 				</eventG>
@@ -360,7 +368,7 @@
 				<say target="市民小杜"><content>孰轻孰重，这分不清吗？</content></say>
 				<say target="市民大刘"><content>话不能这么说。当初高地是谁带我们建起来的？没有爆枪小队，我们早死在下面了。</content></say>
 				<say target="市民小杜"><content>建高地是一回事，把病毒招上来是另一回事！我一家子老小都在这上面呢！</content></say>
-				<say target="市民大刘"><content>账要算清楚，罪魁祸首是血蟒，不是小白。</content></say>
+				<say target="市民大刘"><content>罪魁祸首是血蟒，不是小白。</content></say>
 				<say target="心零"><content>人家都把广播架到卫星上了，这是要让全大陆一起恨我们，吵有什么用。</content></say>
 				<say target="我"><content>对不起，是我没有考虑周全，给大家带来麻烦了。</content></say>
 				<say target="我"><content>这件事，我一定会负责到底的。</content></say>
