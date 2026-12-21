@@ -121,6 +121,29 @@ def run_head_processor():
     total = sum(len(g['item']) for g in father_groups)
     print(f"head JSON: {head_path} ({len(father_groups)} 个分组 / {total} 个称号)")
 
+    # ======== 2. headHonor（称号荣誉值档位） ========
+    honor_file = _find_xml('*headHonorClass*')
+    honor_list = []
+    if honor_file:
+        with open(honor_file, 'r', encoding='utf-8') as f:
+            clean_xml = XmlCleaner.clean(f.read())
+        root_el = ET.fromstring(clean_xml)
+
+        for honor_node in root_el.findall('.//honor'):
+            entry = {}
+            for k, v in honor_node.attrib.items():
+                if k == 'addObjJson':
+                    entry['addObjJson'] = parse_obj_literal(v)
+                else:
+                    entry[k] = ValueConverter.to_smart_value(v, k)
+            honor_list.append(entry)
+
+    honor_json = {"data": {"father": honor_list}}
+    honor_path = os.path.join(OUTPUT_DIR, 'headHonor.json')
+    with open(honor_path, 'w', encoding='utf-8') as f:
+        json.dump(honor_json, f, ensure_ascii=False, indent=2)
+    print(f"headHonor JSON: {honor_path} ({len(honor_list)} 个档位)")
+
     # ======== 报告 ========
     report = []
     report.append("=" * 50)
@@ -128,9 +151,15 @@ def run_head_processor():
     report.append("=" * 50)
     report.append(f"\n[总体概况] 提取称号总数: {total} 个")
 
+    report.append(f"           荣誉值档位: {len(honor_list)} 个")
+
     report.append("\n[分类统计 (Father)]")
     for g in father_groups:
         report.append(f" - {g['@name']:12} ({g['@cnName']}): {len(g['item'])} 个")
+
+    report.append("\n[荣誉值档位]")
+    for h in honor_list:
+        report.append(f" - min={h.get('min')}: {h.get('addObjJson')}")
 
     report.append("\n[异常数据检测]")
     missing_cn = [i['name'] for g in father_groups for i in g['item'] if not i['cnName']]
