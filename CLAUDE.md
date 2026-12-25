@@ -22,7 +22,7 @@ xml/         - 源 XML 游戏数据文件（纳入 git 管理）
 data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
   <type>/        - 需要 Excel 批量上传的处理器（arms、skills、things 等）
   others/<type>/ - 只导出纯 JSON、不生成 Excel 的处理器
-                   （active、blackmarket、death、outfit、peak、property）
+                   （active、blackmarket、death、head、outfit、peak、property、wilder）
 ```
 
 ### 核心模块 (`core/`)
@@ -57,7 +57,7 @@ data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
 - `parse_achieve.py` - 处理成就数据，从 gather → father → achieve 三层嵌套提取成就定义，支持 gift（11字段含 pro/sp）和 condition 解析，包含重名检测和报告功能
 - `parse_active.py` - 处理活跃度数据，从 task/gift 两类容器提取活跃任务和奖励档位，支持嵌套 gift 子标签解析，统一输出单个 active.json
 - `parse_world_map.py` - 处理世界地图数据，从 father → place 两层结构提取地图定义，支持 levelArr 嵌套解析和坐标、标签列表
-- `parse_wilder.py` - 处理秘境数据，从 father → body → drop → gift 四层嵌套提取秘境首领定义，含掉落列表解析
+- `parse_wilder.py` - 处理秘境数据，从 wilderClass 提取 father → body → drop 结构，全量保留 XML 属性后按区域分组合并输出单个 wilderLevel.json
 - `parse_unend.py` - 处理虚天塔数据，从 unendEnemyClass 提取每层出场角色（father name="unend" 下的 body，按名称+权重解析），从 unendProClass 提取点数 pro，输出 unendEnemy.json + unendPro.json
 - `parse_death.py` - 处理肉鸽模式数据，从 deathUnlockClass 提取解锁项、从 deathMapListClass 提取地图列表（father name="deathMap"），输出 deathUnlock.json + deathMapList.json
 - `parse_peak.py` - 处理巅峰等级数据，从 peakExpClass 提取各等级所需经验（换行数字，支持科学计数法）、从 peakProClass 提取属性词条，输出 peakExp.json + peakPro.json
@@ -107,7 +107,7 @@ python scripts/parse_active.py
 # 处理世界地图数据（输出至 data/worldMap/）
 python scripts/parse_world_map.py
 
-# 处理秘境数据（输出至 data/wilder/）
+# 处理秘境数据（输出至 data/others/wilder/）
 python scripts/parse_wilder.py
 
 # 处理虚天塔数据（输出至 data/unend/）
@@ -168,7 +168,7 @@ pip install -e .
 - **成就**：存储在 `<gather name="..." cnName="...">` → `<father>` → `<achieve>` 三层嵌套下。achieve 含 `<gift>`（分号分隔字符串）、`<condition>`（属性型）、`<description>`（文本型）子元素
 - **活跃度**：存储在 `<data>` → `<task>`/`<gift>` → `<one>` 两层结构下。task/one 为自闭合任务条目，gift/one 含嵌套 `<gift>` 子标签（奖励列表）
 - **世界地图**：存储在 `<father name="...">` → `<place>` 两层结构下。place 含坐标（pointer/point）、标签列表（labelArr）、修罗技能（demSkillArr）等子元素
-- **秘境**：存储在 `<father name="...">` → `<body>` → `<drop>` → `<gift>` 四层嵌套下。body 为秘境首领，drop 含掉落物品（gift 格式 type;name;num）
+- **秘境**：存储在 `<father name="..." cnName="...">` → `<body>` → `<drop>` → `<gift>` 四层嵌套下。body 为秘境首领，drop 含掉落物品（gift 格式 type;name;num），drop 自身还带 cnName/pro/d0~d7/num/noDropMax 等全部属性，均原样保留
 - **神秘商人**：存储在blackMarketThingsClass → `<blackMarketThings>`、blackMarketPriceClass → `<father name="blackMartket">`的相关文件下。
 - **套件**：存储在 outfitClass 的 `<data>` → `<one>`（套件）→ `<must>`（装备要求，含 type/partType/colorArr/nameArr/lv）结构下
 - **称号**：存储在 headClass 的 `<father name/cnName>` → `<head>` 结构下，head 含 `<condition>`（属性型）与 `<addObjJson>`（单引号字典字面量）子标签
@@ -186,7 +186,7 @@ pip install -e .
 - **独立 JSON 文件**：以实体的 `name` 字段命名，存放在 `data/<type>/json/`
 - **汇总 JSON 文件**：所有实体合并为一个数组，`data/<type>/<类型>数据汇总_*.json`
 - **Excel 批量文件**：生成时附带时间戳，用于 HuijiBot 批量上传，存放在 `data/<type>/`
-- **纯 JSON 处理器**：不生成 Excel 的处理器（active、blackmarket、death、outfit、peak、property）输出到 `data/others/<type>/`
+- **纯 JSON 处理器**：不生成 Excel 的处理器（active、blackmarket、death、head、outfit、peak、property、wilder）输出到 `data/others/<type>/`
 
 ### 版本变动检测
 

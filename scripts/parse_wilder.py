@@ -1,132 +1,166 @@
 """
 爆枪突击秘境（Wilder）数据处理器
 
-从 XML 提取所有秘境首领定义数据，输出 JSON + Excel。
-数据结构：<father> → <body> → <drop> → <gift>（四层嵌套）
+从 wilderClass 提取秘境首领定义，全量保留 XML 属性，合并输出单个 wilderLevel.json。
+数据结构：<father name/cnName> → <body>（首领）→ <drop>（含 gift 子标签）
 """
-from collections import defaultdict
 import os
+import json
+import glob as glob_module
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, OutputWriter, ReportGenerator
+from core import XmlCleaner, ValueConverter, clean_str
 from config import is_skipped_xml
 
 # --- 配置 ---
 XML_DIR = './xml'
-OUTPUT_DIR = './data/wilder'
-
-# Wilder 特有的数值属性（需转换为 int/float）
-INT_ATTRS = {'id', 'day', 'limitAll'}
-FLOAT_ATTRS = {'lifeMul', 'dpsMul'}
-BOOL_ATTRS = {'noMoreB', 'hideB', 'noExchangeB', 'noBuyB'}
+OUTPUT_DIR = './data/others/wilder'
 
 
-def parse_gift_text(gift_str):
-    """解析 gift 子标签的文本（格式: type;name;num）"""
-    if not gift_str or not gift_str.strip():
-        return None
-    parts = gift_str.strip().split(';')
-    if len(parts) >= 3:
-        return {
-            'type': parts[0].strip(),
-            'name': parts[1].strip(),
-            'num': int(parts[2].strip()) if parts[2].strip().isdigit() else parts[2].strip(),
-        }
+def _find_xml(pattern):
+    """按文件名片段定位 XML（自动排除屏蔽文件）"""
+    for path in glob_module.glob(os.path.join(XML_DIR, pattern)):
+        if not is_skipped_xml(os.path.basename(path)):
+            return path
     return None
 
 
-def parse_body_node(body_node, father_attrs):
-    """解析单个 <body> 节点，返回秘境数据字典"""
-    body_data = {}
-    body_data.update(father_attrs)
+def parse_gift_text(gift_str):
+    """解析 gift 文本（格式: type;name;num）"""
+    if not gift_str or not gift_str.strip():
+        return None
+    parts = [p.strip() for p in gift_str.strip().split(';')]
+    if len(parts) < 2:
+        return None
+    obj = {'type': parts[0]}
+    if len(parts) >= 2:
+        obj['name'] = parts[1]
+    if len(parts) >= 3:
+        obj['num'] = ValueConverter.to_smart_value(parts[2], 'num')
+    return obj
 
-    # body 标签属性
-    for k, v in body_node.attrib.items():
+
+def _attrs_to_dict(node):
+    """把节点全部属性按智能类型转换后返回"""
+    result = {}
+    for k, v in node.attrib.items():
         if k == 'name':
-            body_data['name'] = v
+            result['name'] = v
         elif k == 'cnName':
-            body_data['cnName'] = v
-        elif k in INT_ATTRS:
-            body_data[k] = int(v)
-        elif k in FLOAT_ATTRS:
-            body_data[k] = float(v)
-        elif k in BOOL_ATTRS:
-            body_data[k] = v == '1'
+            result['cnName'] = clean_str(v)
         else:
-            body_data[k] = ValueConverter.to_smart_value(v, k)
+            result[k] = ValueConverter.to_smart_value(v, k)
+    return result
 
-    # 子元素：drop → gift
-    drops = []
-    for drop_node in body_node.findall('drop'):
-        drop_entry = {}
-        for gift_node in drop_node.findall('gift'):
-            parsed = parse_gift_text(gift_node.text)
-            if parsed:
-                drop_entry['gift'] = parsed
-                break
-        if drop_entry:
-            drops.append(drop_entry)
+
+def parse_drop_node(drop_node):
+    """解析 <drop> 节点：保留全部属性 + 所有 gift"""
+    drop = _attrs_to_dict(drop_node)
+
+    gifts = []
+    for gift_node in drop_node.findall('gift'):
+        parsed = parse_gift_text(gift_node.text)
+        if parsed:
+            gifts.append(parsed)
+
+    if len(gifts) == 1:
+        drop['gift'] = gifts[0]
+    elif gifts:
+        drop['gifts'] = gifts
+
+    return drop
+
+
+def parse_body_node(body_node, father_name, father_cn):
+    """解析 <body> 节点：保留全部属性 + 全部 drop"""
+    body = _attrs_to_dict(body_node)
+    body['father'] = father_name
+    body['fatherCnName'] = father_cn
+
+    drops = [parse_drop_node(d) for d in body_node.findall('drop')]
     if drops:
-        body_data['dropArr'] = drops
+        body['drops'] = drops
 
-    return body_data
+    return body
 
 
 def run_wilder_processor():
-    """全自动秘境处理器：扫描 XML → 提取 father/body → JSON/Excel 输出"""
-    print(f"开始全量扫描目录: {XML_DIR}")
+    """全自动秘境处理器：提取 father/body/drop → 合并输出 wilderLevel.json"""
+    print(f"开始处理秘境数据: {XML_DIR}")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    wilder_pool = {}
+    wilder_file = _find_xml('*wilderClass*')
+    father_groups = []
 
-    for root_dir, _, files in os.walk(XML_DIR):
-        for file in files:
-            if not file.endswith('.bin') or is_skipped_xml(file):
-                continue
-            if 'wilderClass' not in file:
-                continue
-            try:
-                with open(os.path.join(root_dir, file), 'r', encoding='utf-8') as f:
-                    clean_xml = XmlCleaner.clean(f.read())
-                root_el = ET.fromstring(clean_xml)
+    if wilder_file:
+        with open(wilder_file, 'r', encoding='utf-8') as f:
+            clean_xml = XmlCleaner.clean(f.read())
+        root_el = ET.fromstring(clean_xml)
 
-                for father in root_el.findall('father'):
-                    father_name = father.get('name', '')
-                    father_attrs = {
-                        'father': father_name,
-                        'fatherCnName': father.get('cnName', ''),
-                    }
-                    # father 上的其他属性
-                    for k, v in father.attrib.items():
-                        if k not in ('name', 'cnName'):
-                            father_attrs[k] = ValueConverter.to_smart_value(v, k)
+        for father in root_el.findall('.//father'):
+            father_name = father.get('name', '')
+            father_cn = clean_str(father.get('cnName', ''))
 
-                    for body_node in father.findall('body'):
-                        body_data = parse_body_node(body_node, father_attrs)
-                        if not body_data or 'name' not in body_data:
-                            continue
-                        body_data = ValueConverter.prepare_output(body_data, "爆枪突击", "wilder")
-                        wilder_pool[body_data['name']] = body_data
+            father_entry = {"@name": father_name, "@cnName": father_cn}
+            # father 上的其他属性（如 info / sortIndex）一并带上
+            for k, v in father.attrib.items():
+                if k not in ('name', 'cnName'):
+                    father_entry[k] = ValueConverter.to_smart_value(v, k)
 
-            except Exception as e:
-                print(f"  [!] 错误文件 {file}: {e}")
+            items = []
+            for body_node in father.findall('body'):
+                body = parse_body_node(body_node, father_name, father_cn)
+                if body.get('name'):
+                    items.append(body)
 
-    print(f"\n[提取] 共提取 {len(wilder_pool)} 个秘境首领")
+            father_entry['item'] = items
+            father_groups.append(father_entry)
 
-    # 分类统计
-    father_stats = defaultdict(int)
-    for data in wilder_pool.values():
-        father_stats[data.get('father', 'unknown')] += 1
-    for fn, count in sorted(father_stats.items(), key=lambda x: x[1], reverse=True):
-        print(f"  {fn:20} : {count} 个")
+    wilder_json = {"data": {"father": father_groups}}
+    wilder_path = os.path.join(OUTPUT_DIR, 'wilderLevel.json')
+    with open(wilder_path, 'w', encoding='utf-8') as f:
+        json.dump(wilder_json, f, ensure_ascii=False, indent=2)
 
-    # 生成报告
-    ReportGenerator.generate(wilder_pool, OUTPUT_DIR, report_prefix='秘境',
-                             group_field='fatherCnName')
+    total_boss = sum(len(g['item']) for g in father_groups)
+    total_drop = sum(len(i.get('drops', [])) for g in father_groups for i in g['item'])
+    print(f"wilderLevel JSON: {wilder_path} "
+          f"({len(father_groups)} 个区域 / {total_boss} 个首领 / {total_drop} 条掉落)")
 
-    # 保存输出
-    OutputWriter.write(wilder_pool, OUTPUT_DIR, 'Wilder', cn_label='秘境')
+    # ======== 报告 ========
+    report = []
+    report.append("=" * 50)
+    report.append(f" 爆枪突击秘境数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    report.append("=" * 50)
+    report.append(f"\n[总体概况]")
+    report.append(f" 区域数: {len(father_groups)} 个")
+    report.append(f" 首领数: {total_boss} 个")
+    report.append(f" 掉落条目: {total_drop} 条")
 
-    print(f"\n处理完成！提取秘境首领总数: {len(wilder_pool)}")
+    report.append("\n[区域统计]")
+    for g in father_groups:
+        report.append(f" - {g['@name']:12} ({g['@cnName']}): {len(g['item'])} 个首领")
+
+    report.append("\n[首领列表]")
+    for g in father_groups:
+        for it in g['item']:
+            report.append(f" - [{g['@cnName']}] {it.get('name', '?'):20} "
+                          f"({it.get('cnName', '')}): {len(it.get('drops', []))} 条掉落")
+
+    report.append("\n[异常数据检测]")
+    missing_cn = [it.get('name') for g in father_groups for it in g['item'] if not it.get('cnName')]
+    if missing_cn:
+        report.append(f" [X] 缺少中文名的首领 ({len(missing_cn)}个): {', '.join(missing_cn)}")
+    else:
+        report.append(" [OK] 所有首领均包含中文名。")
+
+    final_report = "\n".join(report)
+    print(final_report)
+    report_path = os.path.join(OUTPUT_DIR, '处理报告.txt')
+    with open(report_path, 'w', encoding='utf-8') as f:
+        f.write(final_report)
+    print(f"\n[报告] 统计报告已保存至: {report_path}")
+
+    print(f"\n处理完成！")
 
 
 if __name__ == '__main__':
