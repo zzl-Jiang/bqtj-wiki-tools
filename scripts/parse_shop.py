@@ -311,8 +311,8 @@ def run_shop_processor(timestamp=None):
             os.remove(legacy_path)
             print('已清理旧版固定文件名：%s' % legacy_path)
 
-    # 1. 当前商城：所有启用商店聚合为一个顶层列表 JSON（带时间戳，不覆盖以往批次）
-    summary_list = []
+    # 1. 当前商城：以商店 name 为键聚合为顶层对象 JSON（满足灰机要求顶层 {}；键即 name，块内去重 name）
+    summary_dict = {}
     per_source_goods = {}
     missing_sources = []
 
@@ -327,13 +327,17 @@ def run_shop_processor(timestamp=None):
             continue
         fathers = convert_xml_file_to_fathers(os.path.join(XML_DIR, matches[0]))
         simplified = [_simplify_shop_block(f) for f in fathers]
-        summary_list.extend(simplified)
+        for block in simplified:
+            bname = block.get('name')
+            if not bname or bname in summary_dict:
+                raise ValueError('当前商城商店块 name 缺失或重复（%s，来源 %s），无法作为对象键' % (bname, src_key))
+            summary_dict[bname] = {k: v for k, v in block.items() if k != 'name'}
         per_source_goods[src_key] = sum(len(b['goods']) for b in simplified)
 
     cur_prefix = SHOP_OUTPUT.get('currentFilePrefix', 'ShopData')
     his_prefix = SHOP_OUTPUT.get('historyFilePrefix', 'ShopHistory')
     current_path = os.path.join(OUTPUT_DIR, '%s_%s.json' % (cur_prefix, ts))
-    current_kb = _write_json(current_path, summary_list)
+    current_kb = _write_json(current_path, summary_dict)
     total_current_goods = sum(per_source_goods.values())
 
     # 2. 历史商城聚合（带时间戳）
@@ -351,9 +355,9 @@ def run_shop_processor(timestamp=None):
         ' 爆枪突击商城数据处理报告 - %s' % datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         '=' * 56,
         '',
-        '[当前商城] 汇总列表 JSON（顶层为列表；本批次生成文件，历史批次不覆盖）：%s' % current_path,
+        '[当前商城] 聚合对象 JSON（顶层按 name 作键的对象 {}，块内不含重复 name；带时间戳不覆盖旧文件）：%s' % current_path,
         '  对应上传 wiki 页面：Data:%s.json（上传后本地这份文件可留档备份）' % cur_prefix,
-        '  列表元素（商店块）数量：%d，商品总件数：%d，文件大小：%.1f KB' % (len(summary_list), total_current_goods, current_kb),
+        '  商店数量：%d，商品总件数：%d，文件大小：%.1f KB' % (len(summary_dict), total_current_goods, current_kb),
         '  各来源商品数：',
     ]
     for src_key, cnt in per_source_goods.items():
