@@ -1,0 +1,198 @@
+{
+  "itemCount": 15,
+  "items": [
+    {
+      "chooseNumB": true,
+      "cnName": "年兽碎片",
+      "name": "NianCarCash",
+      "num": 1,
+      "otherArr": [
+        "vehicle",
+        "wilder"
+      ],
+      "price": 4,
+      "priceType": "money",
+      "propId": 3942
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "守望之翼碎片",
+      "name": "WatchEagleAirCash",
+      "otherArr": [
+        "vehicle",
+        "wilder"
+      ],
+      "price": 8,
+      "priceType": "money",
+      "propId": 2981
+    },
+    {
+      "cnName": "炮仗",
+      "dataType": "arms",
+      "inBagType": "arms",
+      "limitOneB": true,
+      "name": "bangerGun",
+      "otherArr": [
+        "hot"
+      ],
+      "price": 600,
+      "priceType": "money",
+      "propId": 2752
+    },
+    {
+      "cnName": "圣诞礼炮",
+      "dataType": "arms",
+      "inBagType": "arms",
+      "name": "christmasGun",
+      "otherArr": [
+        "hot"
+      ],
+      "price": 500,
+      "priceType": "money",
+      "propId": 2613
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "周年碎片",
+      "discount": 0.5,
+      "name": "anniversaryCash",
+      "num": 2,
+      "otherArr": [
+        "dis"
+      ],
+      "price": 2,
+      "priceType": "money",
+      "propId": 3611
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "高级装备箱",
+      "dayBuyLimitNum": 50,
+      "defineLabel": "equipHighBox",
+      "discount": 0.5,
+      "name": "equipHighBox",
+      "num": 4,
+      "otherArr": [
+        "dis"
+      ],
+      "price": 2,
+      "priceType": "money",
+      "propId": 4049
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "高级武器箱",
+      "dayBuyLimitNum": 50,
+      "defineLabel": "armsHighBox",
+      "discount": 0.5,
+      "name": "armsHighBox",
+      "num": 4,
+      "otherArr": [
+        "dis"
+      ],
+      "price": 2,
+      "priceType": "money",
+      "propId": 4050
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "高级步枪箱",
+      "dayBuyLimitNum": 50,
+      "defineLabel": "rifleBox",
+      "discount": 0.5,
+      "name": "rifleBox",
+      "num": 10,
+      "otherArr": [
+        "dis"
+      ],
+      "price": 8,
+      "priceType": "money",
+      "propId": 4051
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "高级狙击箱",
+      "dayBuyLimitNum": 50,
+      "defineLabel": "sniperBox",
+      "discount": 0.5,
+      "name": "sniperBox",
+      "num": 10,
+      "otherArr": [
+        "dis"
+      ],
+      "price": 8,
+      "priceType": "money",
+      "propId": 4052
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "高级手枪箱",
+      "dayBuyLimitNum": 50,
+      "defineLabel": "pistolBox",
+      "discount": 0.5,
+      "name": "pistolBox",
+      "num": 10,
+      "otherArr": [
+        "dis"
+      ],
+      "price": 8,
+      "priceType": "money",
+      "propId": 4053
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "高级散弹箱",
+      "dayBuyLimitNum": 50,
+      "defineLabel": "shotgunBox",
+      "discount": 0.5,
+      "name": "shotgunBox",
+      "num": 10,
+      "otherArr": [
+        "dis"
+      ],
+      "price": 8,
+      "priceType": "money",
+      "propId": 4054
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "传奇宝箱",
+      "dayBuyLimitNum": 1,
+      "defineLabel": "magicChest",
+      "name": "magicChest",
+      "price": 60,
+      "priceType": "money",
+      "propId": 2071
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "稀有宝箱",
+      "dayBuyLimitNum": 30,
+      "defineLabel": "normalChest",
+      "name": "normalChest",
+      "price": 40,
+      "priceType": "money",
+      "propId": 1849
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "异虎宝箱",
+      "dayBuyLimitNum": 30,
+      "name": "tigerChest",
+      "price": 40,
+      "priceType": "money",
+      "propId": 3906
+    },
+    {
+      "chooseNumB": true,
+      "cnName": "远古宝箱",
+      "dayBuyLimitNum": 1,
+      "defineLabel": "dragonChest",
+      "name": "dragonChest",
+      "price": 40,
+      "priceType": "money",
+      "propId": 3907
+    }
+  ],
+  "src": "goodsDelClass"
+}

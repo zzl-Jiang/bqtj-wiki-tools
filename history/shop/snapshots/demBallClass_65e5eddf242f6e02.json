@@ -1,0 +1,152 @@
+{
+  "itemCount": 16,
+  "items": [
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 60,
+      "defineLabel": "lightCone",
+      "price": 5
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "zodiacCash",
+      "price": 6
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 70,
+      "defineLabel": "yearCattle",
+      "price": 4
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 70,
+      "defineLabel": "yearMonkey",
+      "price": 4
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "rocketCate",
+      "price": 4
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 80,
+      "defineLabel": "skeletonMedal_1",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "dataType": "parts",
+      "defineLabel": "huntParts_1",
+      "price": 1
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "dataType": "parts",
+      "defineLabel": "acidicParts_1",
+      "price": 1
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "fireGem",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "electricGem",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "frozenGem",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "poisonGem",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "alertGem",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "wisdomGem",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "agileGem",
+      "price": 2
+    },
+    {
+      "_fatherCnName": "万能球",
+      "_fatherIndex": 0,
+      "_fatherName": "demBall",
+      "_fatherPriceType": "demBall",
+      "buyLimitNum": 150,
+      "defineLabel": "defenceGem",
+      "price": 2
+    }
+  ],
+  "src": "demBallClass"
+}

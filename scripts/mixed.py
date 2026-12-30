@@ -1,7 +1,7 @@
 """
 爆枪突击 Wiki 数据处理工具 - 全量运行入口
 
-自动发现 scripts/ 下所有 parse_*.py 并运行。
+自动发现 scripts/ 下所有 parse_*.py 并运行（PRE_MAINTENANCE_SCRIPTS 中的维护脚本在 parse_* 前执行并传 --no-refresh）。
 依赖关系：parse_arms、parse_suit 需要提前运行（parse_things 依赖它们补全数据）。
 
 运行结束后会与「上一版本」的 data/ 输出做对比，列出哪些数据集发生了变动，
@@ -17,6 +17,9 @@ import sys
 
 # 需要提前运行的脚本（被其它脚本依赖）
 PRIORITY_SCRIPTS = ['parse_arms', 'parse_suit']
+
+# 在 parse_* 之前自动执行的前置维护脚本（如商城历史增量入库），统一传 --no-refresh 由 parse_* 负责生成 data 产物
+PRE_MAINTENANCE_SCRIPTS = ['update_shop_history']
 
 DATA_DIR = './data'
 
@@ -153,10 +156,12 @@ def main():
     all_scripts = sorted(glob.glob(os.path.join(scripts_dir, 'parse_*.py')))
     script_names = [os.path.splitext(os.path.basename(p))[0] for p in all_scripts]
 
-    # 前置脚本 + 其余脚本（按字母序）
+    # 前置维护脚本（如历史归档更新） + 前置 parse + 其余 parse_*（按字母序）
+    pre_maint = [n for n in PRE_MAINTENANCE_SCRIPTS
+                 if os.path.isfile(os.path.join(scripts_dir, f'{n}.py'))]
     priority = [n for n in PRIORITY_SCRIPTS if n in script_names]
     rest = [n for n in script_names if n not in PRIORITY_SCRIPTS]
-    ordered = priority + rest
+    ordered = pre_maint + priority + rest
 
     script_map = build_script_map(scripts_dir)
 
@@ -164,7 +169,7 @@ def main():
     before = snapshot(DATA_DIR)
 
     failed = []
-    print(f"自动发现 {len(ordered)} 个数据处理器...")
+    print(f"自动执行 {len(ordered)} 个脚本（含前置维护脚本）...")
     print(f"Python 解释器: {sys.executable}\n")
 
     for i, name in enumerate(ordered, 1):
@@ -173,7 +178,12 @@ def main():
         print(f'[{i}/{len(ordered)}] 运行 {name} ...')
         print(f'{"=" * 60}')
 
-        result = subprocess.run([sys.executable, script_path])
+        cmd = [sys.executable, script_path]
+        if name in pre_maint:
+            # 前置维护脚本只更新 history，data 产物统一交给后续 parse_shop 一次性生成
+            cmd.append('--no-refresh')
+
+        result = subprocess.run(cmd)
         if result.returncode != 0:
             print(f'  [!] {name} 运行失败 (exit code {result.returncode})')
             failed.append(name)

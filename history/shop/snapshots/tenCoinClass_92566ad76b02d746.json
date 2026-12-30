@@ -1,0 +1,145 @@
+{
+  "itemCount": 15,
+  "items": [
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 40,
+      "dayBuyLimitNum": 2,
+      "defineLabel": "longGlasses_1",
+      "fixedLimitB": true,
+      "price": 10
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 120,
+      "dayBuyLimitNum": 4,
+      "defineLabel": "consLibra",
+      "price": 4
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 60,
+      "dayBuyLimitNum": 1,
+      "defineLabel": "highPartnerCard",
+      "price": 4
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 100,
+      "defineLabel": "roamRocket",
+      "price": 4
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 210,
+      "defineLabel": "starTrails",
+      "price": 5
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 30,
+      "defineLabel": "teddyBear",
+      "price": 15
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 100,
+      "defineLabel": "barrenAwn",
+      "price": 5
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "dayBuyLimitNum": 4,
+      "defineLabel": "skyArch",
+      "price": 4
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 300,
+      "defineLabel": "intensDrug",
+      "price": 5
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 150,
+      "defineLabel": "falconGun",
+      "price": 5
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 120,
+      "defineLabel": "extremeGun",
+      "price": 5
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 250,
+      "defineLabel": "yaStone",
+      "price": 7
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 150,
+      "defineLabel": "yaRock",
+      "price": 9
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 700,
+      "defineLabel": "demStone",
+      "price": 5
+    },
+    {
+      "_fatherCnName": "十年币",
+      "_fatherIndex": 0,
+      "_fatherName": "tenCoin",
+      "_fatherPriceType": "tenCoin",
+      "buyLimitNum": 500,
+      "defineLabel": "madheart",
+      "price": 6
+    }
+  ],
+  "src": "tenCoinClass"
+}

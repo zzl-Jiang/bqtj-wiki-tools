@@ -1,0 +1,107 @@
+{
+  "itemCount": 10,
+  "items": [
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 5,
+      "dataType": "parts",
+      "defineLabel": "shockParts_1",
+      "price": 15
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 5,
+      "dataType": "parts",
+      "defineLabel": "hardeningParts_1",
+      "price": 15
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 5,
+      "dataType": "parts",
+      "defineLabel": "speedParts_1",
+      "price": 15
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 5,
+      "dataType": "parts",
+      "defineLabel": "downSpeedParts_1",
+      "price": 15
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 1,
+      "dataType": "parts",
+      "defineLabel": "twoShootParts_1",
+      "price": 30
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 1,
+      "dataType": "parts",
+      "defineLabel": "eleParts_1",
+      "price": 30
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 3,
+      "dataType": "parts",
+      "defineLabel": "redArmsParts_1",
+      "price": 30
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "_fromCData": true,
+      "buyLimitNum": 1,
+      "dataType": "parts",
+      "defineLabel": "uidpsParts_1",
+      "price": 40
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 1,
+      "dataType": "parts",
+      "defineLabel": "penbodyParts_1",
+      "price": 40
+    },
+    {
+      "_fatherCnName": "零件券",
+      "_fatherIndex": 0,
+      "_fatherName": "partsCoin",
+      "_fatherPriceType": "partsCoin",
+      "buyLimitNum": 1,
+      "dataType": "parts",
+      "defineLabel": "digWallParts_1",
+      "price": 40
+    }
+  ],
+  "src": "partsCoinClass"
+}
