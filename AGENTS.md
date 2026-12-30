@@ -67,6 +67,7 @@ data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
 - `parse_shop.py` - 处理商城数据：当前商店读取 `xml/` 去掉 data/father 外壳、`@` 前缀与 labelArr，拍平 type 分组直接归入 goods（剔除注释/CDATA 及商品上的 otherArr/propId/chooseNumB；商店内 priceType 统一时删去商品级重复 priceType），聚合为顶层列表输出带时间戳的 ShopData_YYYYMMDD_HHMMSS.json（不覆盖旧批次）至 `data/others/shop/`；历史部分读取 `history/shop/` 快照（默认按 `historyMinBuild=2702` 仅取 27.02 起数据）聚合为按 priceType 分类的对象（组内共享 priceType 不重复写，name/price 等 + versions 版本区间；仅相邻有数据版本（同大版本十分位相差<=1 或跨大版本 9->0 交界）连成区间，否则记单独版本）输出带时间戳的 ShopHistory_YYYYMMDD_HHMMSS.json
 - `update_shop_history.py` - 商城历史增量入库维护脚本（在 `mixed.py` 的 `PRE_MAINTENANCE_SCRIPTS` 中，随 `mixed.py` 于 parse_shop 之前自动运行（mixed 调用时传 --no-refresh，由 parse_shop 统一生成 data 产物））：读取 `config/constant.py` 的 `GAME_VERSION` 将当前 `xml/` 商城快照按内容哈希去重写入 `history/shop/` 并刷新 wiki 产物（全库快照查重幂等；若 `GAME_VERSION` 未随新版本修改导致同版本冲突，默认拒绝覆盖并提示而不中断 mixed）
 - `mixed.py` - 全量运行入口，自动发现 scripts/ 下所有 parse_*.py 并按依赖顺序运行（parse_arms、parse_suit 提前，其余按字母序，前置执行 `PRE_MAINTENANCE_SCRIPTS` 中的维护脚本）；运行结束后与「上一版本」的 data 输出做对比，输出各数据集变动报告
+- `studio_gui.py` - 基于标准库 Tkinter 的桌面工作台（非 `parse_` 前缀、不声明 `OUTPUT_DIR`，不参与 `mixed.py` 自动发现）：版本号查看/保存、勾选运行各 parse_* 子进程（自动补齐依赖顺序；勾选 `parse_shop` 时自动前置执行 `update_shop_history --no-refresh`）、数据产物时效状态与本次变动对照展示
 
 ## 常用命令
 
@@ -144,6 +145,8 @@ python scripts/update_shop_history.py --dry-run   # 预演
 # 全量运行所有处理器（自动发现脚本并按依赖顺序执行，结束后输出数据变动对比）
 python scripts/mixed.py
 
+# 启动 Tkinter 图形工作台（或双击根目录「启动工作台.bat」）
+python scripts/studio_gui.py
 ```
 
 ### 环境配置

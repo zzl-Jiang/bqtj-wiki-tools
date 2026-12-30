@@ -340,6 +340,8 @@ def _refresh_wiki_outputs():
     import importlib.util
     script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parse_shop.py')
     spec = importlib.util.spec_from_file_location('parse_shop', script_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError('无法加载 parse_shop.py 模块定义: %s' % script_path)
     ps = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ps)
     ps.run_shop_processor()
