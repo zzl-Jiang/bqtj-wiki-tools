@@ -4,12 +4,12 @@
 当前商城：
   直接读取仓库 xml/ 下当前版本各商店 XML，去掉 data/father 外层包装和键名 '@'，
   并去掉外层 labelArr、拍平 type 分组层使所有商品直接归入 goods 列表，同时剔除商品上的 otherArr / propId / chooseNumB，
-  把全部启用商店聚合成一个「顶层列表 JSON」，按时间戳命名输出到 data/others/shop/ShopData_YYYYMMDD_HHMMSS.json（不覆盖历史批次）：
-    - 顶层为列表 [ ... ]，每个元素是一个商店块（含 name / cnName / priceType / goods 等字段，goods 为统一商品数组）
+  以商店 name 为顶层键聚合为固定文件名的对象 JSON 输出到 data/others/shop/ShopData.json（覆盖更新，方便数据更新器固定路径上传）：
+    - 顶层为对象 {商店name: 商店块}，满足灰机 Data 页顶层 {} 要求；商店块内不重复写 name，goods 为统一商品数组
     - 纯数字转 int / float，其余字符串原样保留；剔除 XML 注释与 CDATA（即游戏当前屏蔽项）
 
 历史商城：
-  读取 history/shop/ 已入库的历史精简快照，输出带时间戳的 ShopHistory_YYYYMMDD_HHMMSS.json 到 data/others/shop/：
+  读取 history/shop/ 已入库的历史精简快照，输出固定文件名的 ShopHistory.json（覆盖更新）到 data/others/shop/：
     - 顶层是按 priceType 货币分类的对象 {"money": [...], "demBall": [...], ...}，同 priceType 记录归在一起；
     - 组内所有记录共享该 priceType（不再在记录内重复写 priceType 字段），每条只保留：
       name(物品英文名)、price，可选 discount / endTime，以及 versions 官方版本号区间字符串（如 "26.12-27.5;30.1-31.0"）。
@@ -299,17 +299,21 @@ def build_history_variants():
 
 # ------------------------- 主入口 -------------------------
 
-def run_shop_processor(timestamp=None):
+def run_shop_processor():
     print('开始处理商城数据...')
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    ts = timestamp or datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
 
-    # 清理早期遗留的不带时间戳固定文件（避免残留文件干扰 mixed.py 快照对比）
-    for legacy_name in ('ShopData.json', 'ShopHistory.json'):
-        legacy_path = os.path.join(OUTPUT_DIR, legacy_name)
-        if os.path.isfile(legacy_path):
+    cur_prefix = SHOP_OUTPUT.get('currentFilePrefix', 'ShopData')
+    his_prefix = SHOP_OUTPUT.get('historyFilePrefix', 'ShopHistory')
+
+    # 清理历史遗留的带时间戳旧批次文件（固定文件名输出后避免上传工具扫到多份）
+    for fname in os.listdir(OUTPUT_DIR):
+        if fname.endswith('.json') and any(
+            fname.startswith(prefix + '_') for prefix in (cur_prefix, his_prefix)
+        ):
+            legacy_path = os.path.join(OUTPUT_DIR, fname)
             os.remove(legacy_path)
-            print('已清理旧版固定文件名：%s' % legacy_path)
+            print('已清理旧版带时间戳文件：%s' % legacy_path)
 
     # 1. 当前商城：以商店 name 为键聚合为顶层对象 JSON（满足灰机要求顶层 {}；键即 name，块内去重 name）
     summary_dict = {}
@@ -334,14 +338,12 @@ def run_shop_processor(timestamp=None):
             summary_dict[bname] = {k: v for k, v in block.items() if k != 'name'}
         per_source_goods[src_key] = sum(len(b['goods']) for b in simplified)
 
-    cur_prefix = SHOP_OUTPUT.get('currentFilePrefix', 'ShopData')
-    his_prefix = SHOP_OUTPUT.get('historyFilePrefix', 'ShopHistory')
-    current_path = os.path.join(OUTPUT_DIR, '%s_%s.json' % (cur_prefix, ts))
+    # 2. 历史商城聚合（固定文件名覆盖更新）
+    current_path = os.path.join(OUTPUT_DIR, '%s.json' % cur_prefix)
     current_kb = _write_json(current_path, summary_dict)
     total_current_goods = sum(per_source_goods.values())
 
-    # 2. 历史商城聚合（带时间戳）
-    history_path = os.path.join(OUTPUT_DIR, '%s_%s.json' % (his_prefix, ts))
+    history_path = os.path.join(OUTPUT_DIR, '%s.json' % his_prefix)
     history_payload, hstats = build_history_variants()
     history_kb = 0.0
     if history_payload is not None:
@@ -355,8 +357,8 @@ def run_shop_processor(timestamp=None):
         ' 爆枪突击商城数据处理报告 - %s' % datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         '=' * 56,
         '',
-        '[当前商城] 聚合对象 JSON（顶层按 name 作键的对象 {}，块内不含重复 name；带时间戳不覆盖旧文件）：%s' % current_path,
-        '  对应上传 wiki 页面：Data:%s.json（上传后本地这份文件可留档备份）' % cur_prefix,
+        '[当前商城] 聚合对象 JSON（顶层按 name 作键的对象 {}，块内不含重复 name；固定文件名覆盖更新）：%s' % current_path,
+        '  对应上传 wiki 页面：Data:%s.json' % cur_prefix,
         '  商店数量：%d，商品总件数：%d，文件大小：%.1f KB' % (len(summary_dict), total_current_goods, current_kb),
         '  各来源商品数：',
     ]

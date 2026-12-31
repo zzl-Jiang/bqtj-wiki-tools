@@ -37,9 +37,9 @@ SHOP_SOURCES = {
 
 # 商城 wiki 输出行为开关
 SHOP_OUTPUT = {
-    # 当前商城文件名前缀（生成 ShopData_YYYYMMDD_HHMMSS.json，带时间戳不覆盖旧文件）
+    # 当前商城文件名前缀（固定生成 ShopData.json，覆盖更新，方便上传工具固定路径读取）
     'currentFilePrefix': 'ShopData',
-    # 历史商城文件名前缀（生成 ShopHistory_YYYYMMDD_HHMMSS.json，带时间戳不覆盖旧文件）
+    # 历史商城文件名前缀（固定生成 ShopHistory.json，覆盖更新）
     'historyFilePrefix': 'ShopHistory',
     # 历史统计只采用该构建号及以后的版本（2702 对应官方版本 27.02；更早抽样不连贯的版本仍保留在 history/shop/ 快照中，不纳入 wiki 历史）
     'historyMinBuild': 2702,

@@ -179,7 +179,7 @@ def compute_diff_rows(before, after, script_map, script_info_map):
 
     展示规则：
     - 数据集的 json/ 子目录下「独立 JSON」合并为每数据集一行，标明变动数与 Excel 批量上传对应关系；
-    - 其它单条 JSON（ShopData_<TS>.json、unendEnemy.json、head.json 等）逐条列出并精确给出 Data 页面。
+    - 其它单条 JSON（ShopData.json、unendEnemy.json、head.json 等）逐条列出并精确给出 Data 页面。
     """
     added = sorted(set(after) - set(before))
     removed = sorted(set(before) - set(after))
