@@ -7,9 +7,7 @@
 from collections import defaultdict
 import os
 import datetime
-import xml.etree.ElementTree as ET
-from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, ReportGenerator, clean_str
-from config import is_skipped_xml
+from core import XmlParser, ValueConverter, OutputWriter, clean_str, extract_father_attrs, iter_clean_xml_roots
 
 # --- 配置 ---
 XML_DIR = './xml'
@@ -183,42 +181,20 @@ def run_equip_processor():
 
     equip_pool = {}
 
-    for root, _, files in os.walk(XML_DIR):
-        for file in files:
-            if not file.endswith('.bin') or is_skipped_xml(file):
-                continue
-            try:
-                with open(os.path.join(root, file), 'r', encoding='utf-8') as f:
-                    clean_xml = XmlCleaner.clean(f.read())
-                root_el = ET.fromstring(clean_xml)
+    for file, root_el in iter_clean_xml_roots(XML_DIR):
+        try:
+            for father in root_el.findall('.//father'):
+                father_attrs = extract_father_attrs(father)
 
-                for father in root_el.findall('.//father'):
-                    father_name = father.get('name') or father.get('type') or 'unknown'
-                    if not father_name:
+                for equip_node in father.findall('equip'):
+                    equip_data = parse_equip_node(equip_node, father_attrs)
+                    equip_key = get_equip_key(equip_data)
+                    if not equip_key:
                         continue
-
-                    father_attrs = {}
-                    for k, v in father.attrib.items():
-                        if k == 'name':
-                            father_attrs['father'] = v
-                        elif k == 'cnName':
-                            father_attrs['fatherCnName'] = v
-                        else:
-                            father_attrs[k] = ValueConverter.to_smart_value(v, k)
-
-                    if 'father' not in father_attrs:
-                        father_attrs['father'] = father_name
-
-                    for equip_node in father.findall('equip'):
-                        equip_data = parse_equip_node(equip_node, father_attrs)
-                        equip_key = get_equip_key(equip_data)
-                        if not equip_key:
-                            continue
-                        equip_data = ValueConverter.prepare_output(equip_data, "爆枪突击", "equip")
-                        equip_pool[equip_key] = equip_data
-
-            except Exception as e:
-                print(f"  [!] 错误文件 {file}: {e}")
+                    equip_data = ValueConverter.prepare_output(equip_data, "爆枪突击", "equip")
+                    equip_pool[equip_key] = equip_data
+        except Exception as e:
+            print(f"  [!] 错误文件 {file}: {e}")
 
     print(f"\n[提取] 共提取 {len(equip_pool)} 个装备")
 

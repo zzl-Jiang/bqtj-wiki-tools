@@ -1,8 +1,9 @@
+import os
 import xml.etree.ElementTree as ET
 import json
 from typing import Any, Dict, Union
 from .converter import ValueConverter
-from .cleaner import clean_game_description
+from .cleaner import XmlCleaner, clean_game_description
 
 class XmlParser:
     '''
@@ -82,3 +83,49 @@ class XmlParser:
             node_dict['_text'] = text_val
 
         return node_dict if node_dict else None
+
+def iter_clean_xml_roots(xml_dir: str):
+    '''
+    遍历 xml_dir 下所有未屏蔽的 .bin 文件，读取后经 XmlCleaner 清洗并解析为 Element 根节点。
+    产出 (文件名, root_element)。单个文件读取/清洗/XML 解析失败时打印错误并继续处理后续文件。
+    '''
+    from config import is_skipped_xml
+
+    for root, _, files in os.walk(xml_dir):
+        for file in files:
+            if not file.endswith('.bin') or is_skipped_xml(file):
+                continue
+            try:
+                with open(os.path.join(root, file), 'r', encoding='utf-8') as f:
+                    clean_xml = XmlCleaner.clean(f.read())
+                root_el = ET.fromstring(clean_xml)
+                yield file, root_el
+            except Exception as e:
+                print(f"  [!] 错误文件 {file}: {e}")
+
+
+def extract_father_attrs(father: ET.Element, fallback_type: bool = True) -> Dict[str, Any]:
+    '''
+    提取 father 标签属性为实体可继承的字典：
+    - name → father，cnName → fatherCnName，其余属性走 ValueConverter.to_smart_value；
+    - fallback_type=True 时 father_name 允许回退取 type 属性或 'unknown'；
+      fallback_type=False 时只取 name（things 等不允许回退的处理器使用）；
+    - 若 'father' 缺失则兜底为 father_name。
+    '''
+    if fallback_type:
+        father_name = father.get('name') or father.get('type') or 'unknown'
+    else:
+        father_name = father.attrib.get('name')
+
+    father_attrs = {}
+    for k, v in father.attrib.items():
+        if k == 'name':
+            father_attrs['father'] = v
+        elif k == 'cnName':
+            father_attrs['fatherCnName'] = v
+        else:
+            father_attrs[k] = ValueConverter.to_smart_value(v, k)
+
+    if 'father' not in father_attrs and father_name:
+        father_attrs['father'] = father_name
+    return father_attrs

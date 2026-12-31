@@ -11,7 +11,7 @@ import glob
 import datetime
 import xml.etree.ElementTree as ET
 from typing import Dict, Any
-from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, clean_str
+from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, clean_str, extract_father_attrs, iter_clean_xml_roots
 from config import is_skipped_xml
 
 # ============================================================
@@ -22,6 +22,11 @@ XML_DIR = './xml'
 OUTPUT_DIR = './data/things'
 ARMS_JSON_DIR = './data/arms/json'
 SUIT_JSON_DIR = './data/suit/json'
+
+
+# ============================================================
+#  XML 解析工具
+# ============================================================
 
 # Things 特有的 gift 标签字段映射
 GIFT_KEYS = ["type", "name", "num", "color", "lv", "childType", "numExtra", "tipB", "dropName"]
@@ -43,6 +48,7 @@ def parse_gift_element(element):
             if i < len(GIFT_KEYS) and part:
                 obj[GIFT_KEYS[i]] = ValueConverter.to_smart_value(part, GIFT_KEYS[i])
     return obj
+
 
 
 def parse_things_node(things_node, father_attrs):
@@ -576,34 +582,21 @@ def run_things_processor():
     print("\n--- Phase 1: XML 提取 ---")
     things_pool = {}
 
-    for root, _, files in os.walk(XML_DIR):
-        for file in files:
-            if not file.endswith('.bin') or is_skipped_xml(file):
-                continue
-            try:
-                with open(os.path.join(root, file), 'r', encoding='utf-8') as f:
-                    clean_xml = XmlCleaner.clean(f.read())
-                root_el = ET.fromstring(clean_xml)
-                for father in root_el.findall('.//father'):
-                    father_name = father.attrib.get('name')
-                    if not father_name or father_name == "parts":
+    for file, root_el in iter_clean_xml_roots(XML_DIR):
+        try:
+            for father in root_el.findall('.//father'):
+                father_name = father.attrib.get('name')
+                if not father_name or father_name == "parts":
+                    continue
+                father_attrs = extract_father_attrs(father, fallback_type=False)
+                for things_node in father.findall('things'):
+                    things_data = parse_things_node(things_node, father_attrs)
+                    if not things_data or 'name' not in things_data:
                         continue
-                    father_attrs = {}
-                    for k, v in father.attrib.items():
-                        if k == 'name':
-                            father_attrs['father'] = v
-                        elif k == 'cnName':
-                            father_attrs['fatherCnName'] = v
-                        else:
-                            father_attrs[k] = ValueConverter.to_smart_value(v, k)
-                    for things_node in father.findall('things'):
-                        things_data = parse_things_node(things_node, father_attrs)
-                        if not things_data or 'name' not in things_data:
-                            continue
-                        things_data = ValueConverter.prepare_output(things_data, "爆枪突击", "things")
-                        things_pool[things_data['name']] = things_data
-            except Exception as e:
-                print(f"  [!] 错误文件 {file}: {e}")
+                    things_data = ValueConverter.prepare_output(things_data, "爆枪突击", "things")
+                    things_pool[things_data['name']] = things_data
+        except Exception as e:
+            print(f"  [!] 错误文件 {file}: {e}")
 
     print(f"[提取] 共提取 {len(things_pool)} 个物品")
 

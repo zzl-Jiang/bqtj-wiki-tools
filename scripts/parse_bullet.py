@@ -7,9 +7,8 @@
 from collections import defaultdict
 import os
 import datetime
-import xml.etree.ElementTree as ET
-from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, ReportGenerator
-from config import is_skipped_xml
+from core import XmlParser, ValueConverter, OutputWriter, extract_father_attrs, iter_clean_xml_roots
+
 
 # --- 配置 ---
 XML_DIR = './xml'
@@ -79,53 +78,31 @@ def run_bullet_processor():
     bullet_pool = {}
     skipped_weapons = 0
 
-    for root, _, files in os.walk(XML_DIR):
-        for file in files:
-            if not file.endswith('.bin') or is_skipped_xml(file):
-                continue
-            try:
-                with open(os.path.join(root, file), 'r', encoding='utf-8') as f:
-                    clean_xml = XmlCleaner.clean(f.read())
-                root_el = ET.fromstring(clean_xml)
+    for file, root_el in iter_clean_xml_roots(XML_DIR):
+        try:
+            for father in root_el.findall('.//father'):
+                father_attrs = extract_father_attrs(father)
 
-                for father in root_el.findall('.//father'):
-                    father_name = father.get('name') or father.get('type') or 'unknown'
-                    if not father_name:
+                for bullet_node in father.findall('bullet'):
+                    # 排除武器子弹
+                    if is_weapon_bullet(bullet_node):
+                        skipped_weapons += 1
                         continue
 
-                    father_attrs = {}
-                    for k, v in father.attrib.items():
-                        if k == 'name':
-                            father_attrs['father'] = v
-                        elif k == 'cnName':
-                            father_attrs['fatherCnName'] = v
-                        else:
-                            father_attrs[k] = ValueConverter.to_smart_value(v, k)
+                    # 移除标签上可能与子元素冲突的属性
+                    for attr in ['name', 'cnName']:
+                        if attr in bullet_node.attrib:
+                            del bullet_node.attrib[attr]
 
-                    if 'father' not in father_attrs:
-                        father_attrs['father'] = father_name
+                    bullet_data = XmlParser.to_dict(bullet_node)
+                    if not bullet_data or 'name' not in bullet_data:
+                        continue
 
-                    for bullet_node in father.findall('bullet'):
-                        # 排除武器子弹
-                        if is_weapon_bullet(bullet_node):
-                            skipped_weapons += 1
-                            continue
-
-                        # 移除标签上可能与子元素冲突的属性
-                        for attr in ['name', 'cnName']:
-                            if attr in bullet_node.attrib:
-                                del bullet_node.attrib[attr]
-
-                        bullet_data = XmlParser.to_dict(bullet_node)
-                        if not bullet_data or 'name' not in bullet_data:
-                            continue
-
-                        bullet_data.update(father_attrs)
-                        bullet_data = ValueConverter.prepare_output(bullet_data, "爆枪突击", "bullet")
-                        bullet_pool[bullet_data['name']] = bullet_data
-
-            except Exception as e:
-                print(f"  [!] 错误文件 {file}: {e}")
+                    bullet_data.update(father_attrs)
+                    bullet_data = ValueConverter.prepare_output(bullet_data, "爆枪突击", "bullet")
+                    bullet_pool[bullet_data['name']] = bullet_data
+        except Exception as e:
+            print(f"  [!] 错误文件 {file}: {e}")
 
     print(f"\n[提取] 共提取 {len(bullet_pool)} 个非武器子弹（跳过 {skipped_weapons} 个武器子弹）")
 
