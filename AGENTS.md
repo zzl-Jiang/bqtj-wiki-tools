@@ -57,6 +57,7 @@ data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
 - `parse_parts.py` - 处理零件数据，从 partsClass.bin 提取所有零件条目，按 name 去后缀分组输出独立 JSON + Excel，包含专门为 Module:PartsItem 使用的 PartsItemData.json
 - `parse_achieve.py` - 处理成就数据，从 gather → father → achieve 三层嵌套提取成就定义，支持 gift（11字段含 pro/sp）和 condition 解析，包含重名检测和报告功能
 - `parse_active.py` - 处理活跃度数据，从 task/gift 两类容器提取活跃任务和奖励档位，支持嵌套 gift 子标签解析，统一输出单个 active.json
+- `parse_askgift.py` - 处理问答/额外奖励数据，从 `askGiftClass.bin` 的 `<data>` → 容器 → `<one>` 提取各奖励组（按 `name` 为顶层键聚合为对象，块内含 `cnName` 与 `gift` 列表，gift 解析为 `type/name/num`），含重名检测和报告功能，输出单个 `askGift.json`
 - `parse_world_map.py` - 处理世界地图数据，从 father → place 两层结构提取地图定义，支持 levelArr 嵌套解析和坐标、标签列表
 - `parse_wilder.py` - 处理秘境数据，从 wilderClass 提取 father → body → drop 结构，全量保留 XML 属性后按区域分组合并输出单个 wilderLevel.json
 - `parse_unend.py` - 处理虚天塔数据，从 unendEnemyClass 提取每层出场角色（father name="unend" 下的 body，按名称+权重解析），从 unendProClass 提取点数 pro，输出 unendEnemy.json + unendPro.json
@@ -199,7 +200,7 @@ pip install -e .
 - **独立 JSON 文件**：以实体的 `name` 字段命名，存放在 `data/<type>/json/`
 - **汇总 JSON 文件**：所有实体合并为一个数组，`data/<type>/<类型>数据汇总_*.json`
 - **Excel 批量文件**：生成时附带时间戳，用于 HuijiBot 批量上传，存放在 `data/<type>/`
-- **纯 JSON 处理器**：不生成 Excel 的处理器（active、blackmarket、death、head、shop、outfit、peak、property、wilder）输出到 `data/others/<type>/`
+- **纯 JSON 处理器**：不生成 Excel 的处理器（active、askgift、blackmarket、death、head、shop、outfit、peak、property、wilder）输出到 `data/others/<type>/`
 
 ### 版本变动检测
 
