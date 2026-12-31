@@ -23,7 +23,7 @@ history/     - 历史归档中间数据（history/shop/ 商城精简快照，纳
 data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
   <type>/        - 需要 Excel 批量上传的处理器（arms、skills、things 等）
   others/<type>/ - 只导出纯 JSON、不生成 Excel 的处理器
-                   （active、blackmarket、death、head、shop、outfit、peak、property、wilder）
+                   （active、askgift、blackmarket、death、head、shop、outfit、peak、property、thingscompose、wilder）
 ```
 
 ### 核心模块 (`core/`)
@@ -50,6 +50,7 @@ data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
 - `parse_skills.py` - 处理具有 father/skill 层级结构的技能数据，包含重名检测、报告功能，以及为 Module:SkillItem 专用的 SkillsItemData.json
 - `parse_things.py` - 处理物品数据（碎片、材料等），支持 gift 等特殊子标签解析，包含重名检测、报告功能和武器碎片自动补丁
 - `patch_things.py` - 兼容入口，直接调用 parse_things.py 的完整流程，并处理ItemData与熔炼相关的SmeltData
+- `parse_thingscompose.py` - 处理物品合成配方数据，从 thingsComposeClass 提取 `<data>` → `<things>` → `<must>`（备选材料方案）→ `<gift>`，以配方 `name` 为顶层键输出单个 `thingsCompose.json`（产物为 `giftType`（缺省 `things`）+ `name`），含报告功能
 - `parse_body.py` - 处理角色数据，支持嵌套的 hurtArr 攻击数据解析，包含重名检测和报告功能，并处理ItemData
 - `parse_equip.py` - 处理装备数据（饰品、护盾、载具、副手），支持自闭合属性型和含子元素型，包含重名检测、报告功能，以及为 Module:WeaponsItem 专用的 WeaponsItemData.json
 - `parse_bullet.py` - 处理非武器子弹数据（英雄技能子弹、载具子弹、敌方子弹等），通过 bodyImgRange/allImgRange 排除武器子弹，包含重名检测和报告功能
@@ -85,6 +86,9 @@ python scripts/parse_skills.py
 # 处理物品数据（含武器碎片自动补丁，输出至 data/things/）
 # 如需完整补丁效果，请先运行 parse_arms.py 生成武器数据
 python scripts/parse_things.py
+
+# 处理物品合成配方数据（输出至 data/others/thingscompose/）
+python scripts/parse_thingscompose.py
 
 # 处理角色数据（输出至 data/body/）
 python scripts/parse_body.py
@@ -182,6 +186,7 @@ pip install -e .
 - **零件**：存储在 `partsClass.bin` 的 `<father name="parts">` → `<things>` 节点下
 - **成就**：存储在 `<gather name="..." cnName="...">` → `<father>` → `<achieve>` 三层嵌套下。achieve 含 `<gift>`（分号分隔字符串）、`<condition>`（属性型）、`<description>`（文本型）子元素
 - **活跃度**：存储在 `<data>` → `<task>`/`<gift>` → `<one>` 两层结构下。task/one 为自闭合任务条目，gift/one 含嵌套 `<gift>` 子标签（奖励列表）
+- **物品合成（thingsCompose）**：存储在 `<data>` → `<things>` → `<must>` → `<gift>` 下（无 father 包裹）。每个 `<things>` 是一条配方（属性含 `mustLv`/`giftType`/`all`/`week`），产物由 `giftType`（缺省 `things`）+ `name` 决定；每个 `<must>` 是一套可切换的备选材料方案，组内 `<gift>` 为同套共同消耗的材料
 - **世界地图**：存储在 `<father name="...">` → `<place>` 两层结构下。place 含坐标（pointer/point）、标签列表（labelArr）、修罗技能（demSkillArr）等子元素
 - **秘境**：存储在 `<father name="..." cnName="...">` → `<body>` → `<drop>` → `<gift>` 四层嵌套下。body 为秘境首领，drop 含掉落物品（gift 格式 type;name;num），drop 自身还带 cnName/pro/d0~d7/num/noDropMax 等全部属性，均原样保留
 - **神秘商人**：存储在blackMarketThingsClass → `<blackMarketThings>`、blackMarketPriceClass → `<father name="blackMartket">`的相关文件下。
@@ -201,7 +206,7 @@ pip install -e .
 - **独立 JSON 文件**：以实体的 `name` 字段命名，存放在 `data/<type>/json/`
 - **汇总 JSON 文件**：所有实体合并为一个数组，`data/<type>/<类型>数据汇总_*.json`
 - **Excel 批量文件**：生成时附带时间戳，用于 HuijiBot 批量上传，存放在 `data/<type>/`
-- **纯 JSON 处理器**：不生成 Excel 的处理器（active、askgift、blackmarket、death、head、shop、outfit、peak、property、wilder）输出到 `data/others/<type>/`
+- **纯 JSON 处理器**：不生成 Excel 的处理器（active、askgift、blackmarket、death、head、shop、outfit、peak、property、thingscompose、wilder）输出到 `data/others/<type>/`
 - **Gift 统一约定**：所有 `<gift>` 子标签统一由 `core/gift.py` 解析，以 `gift` 键挂载为**数组**（无 `<gift>` 则不写该键）；只保留 XML 中显式出现的字段与属性（不写默认值，默认值由下游补全），`num/pro/sp/showLv` 为数值、`tipB` 为布尔，其余（含 `color`/`lv`）为字符串
 
 ### 版本变动检测
