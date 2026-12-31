@@ -142,8 +142,7 @@ def run_achieve_processor():
     # 生成报告
     ReportGenerator.generate(achieve_pool, OUTPUT_DIR,
                              report_prefix='成就',
-                             group_field='gatherCnName',
-                             extra_checks={'gift 奖励': 'gift'})
+                             group_field='gatherCnName')
 
     # --- 保存输出 ---
     timestamp = OutputWriter.write(achieve_pool, OUTPUT_DIR, 'Achieve', cn_label='成就')
