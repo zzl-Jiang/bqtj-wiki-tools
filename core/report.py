@@ -5,6 +5,7 @@
 - ReportGenerator.generate(...)：薄封装，在 build_lines 基础上输出到终端并写入处理报告文件。
 """
 from collections import defaultdict
+from typing import Optional
 import os
 import datetime
 
@@ -25,7 +26,7 @@ class ReportGenerator:
     """
 
     @staticmethod
-    def build_lines(pool, report_prefix='数据', cn_field='cnName', group_field='father'):
+    def build_lines(pool, report_prefix='数据', cn_field='cnName', group_field: Optional[str] = 'father'):
         """
         纯函数：根据数据池生成报告行列表（不含首行大标题与日期），返回 list[str]。
 
@@ -85,7 +86,7 @@ class ReportGenerator:
 
     @staticmethod
     def generate(pool, output_dir, report_prefix='数据', cn_field='cnName',
-                 group_field='father', report_filename='处理报告.txt'):
+                 group_field: Optional[str] = 'father', report_filename='处理报告.txt'):
         """
         薄封装：调用 build_lines 生成内容，打印到终端并写入 output_dir/report_filename。
 

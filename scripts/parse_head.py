@@ -11,7 +11,7 @@ import re
 import glob as glob_module
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, clean_str
+from core import XmlCleaner, ValueConverter, clean_str, ReportGenerator
 from config import is_skipped_xml
 
 # --- 配置 ---
@@ -145,41 +145,22 @@ def run_head_processor():
     print(f"headHonor JSON: {honor_path} ({len(honor_list)} 个档位)")
 
     # ======== 报告 ========
-    report = []
-    report.append("=" * 50)
-    report.append(f" 爆枪突击称号数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    report.append("=" * 50)
-    report.append(f"\n[总体概况] 提取称号总数: {total} 个")
+    pool = {i['name']: i for g in father_groups for i in g['item']}
+    body_lines = ReportGenerator.build_lines(pool, report_prefix='称号', group_field='father')
+    body_lines.insert(1, f"荣誉值档位: {len(honor_list)} 个")
 
-    report.append(f"           荣誉值档位: {len(honor_list)} 个")
-
-    report.append("\n[分类统计 (Father)]")
-    for g in father_groups:
-        report.append(f" - {g['@name']:12} ({g['@cnName']}): {len(g['item'])} 个")
-
-    report.append("\n[荣誉值档位]")
-    for h in honor_list:
-        report.append(f" - min={h.get('min')}: {h.get('addObjJson')}")
-
-    report.append("\n[异常数据检测]")
-    missing_cn = [i['name'] for g in father_groups for i in g['item'] if not i['cnName']]
-    if missing_cn:
-        report.append(f" [X] 缺少中文名的称号 ({len(missing_cn)}个): {', '.join(missing_cn)}")
-    else:
-        report.append(" [OK] 所有称号均包含中文名。")
-
-    missing_obj = [i['name'] for g in father_groups for i in g['item'] if not i.get('addObjJson')]
-    if missing_obj:
-        report.append(f" [!] 缺少 addObjJson 的称号 ({len(missing_obj)}个): {', '.join(missing_obj)}")
-    else:
-        report.append(" [OK] 所有称号均包含 addObjJson。")
-
-    final_report = "\n".join(report)
+    report = [
+        "=" * 50,
+        f" 爆枪突击称号处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        "=" * 50,
+        "",
+    ] + body_lines
+    final_report = "\n".join(report) + "\n"
     print(final_report)
     report_path = os.path.join(OUTPUT_DIR, '处理报告.txt')
     with open(report_path, 'w', encoding='utf-8') as f:
         f.write(final_report)
-    print(f"\n[报告] 统计报告已保存至: {report_path}")
+    print(f"[报告] 统计报告已保存至: {report_path}")
 
     print(f"\n处理完成！")
 

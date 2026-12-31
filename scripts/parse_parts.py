@@ -10,16 +10,14 @@ import ast
 import json
 import glob as glob_module
 import pandas as pd
-import datetime
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from core import XmlCleaner, ValueConverter, OutputWriter, clean_str
+from core import XmlCleaner, ValueConverter, OutputWriter, ReportGenerator, clean_str
 from config import is_skipped_xml
 
 # --- 配置 ---
 XML_DIR = './xml'
 OUTPUT_DIR = './data/parts'
-REPORT_OUT = './data/parts/处理报告.txt'
 
 
 def parse_o_attr(value):
@@ -244,44 +242,9 @@ def run_parts_processor():
     pd.concat([existing_df, new_row], ignore_index=True).to_excel(EXCEL_NAME, index=False, header=False)
 
     # --- 生成报告 ---
-    report = []
-    report.append("=" * 50)
-    report.append(f" 爆枪突击零件数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    report.append("=" * 50)
-    report.append(f"\n[总体概况] 提取零件分组: {len(parts_pool)} 个")
-    report.append(f"           零件条目总数: {sum(len(v.get('items', [])) for v in parts_pool.values())} 个")
-
-    obj_stats = defaultdict(int)
-    for data in parts_pool.values():
-        obj_stats[data.get('objType', 'unknown')] += 1
-    report.append("\n[分类统计 (objType)]")
-    for t, c in sorted(obj_stats.items(), key=lambda x: x[1], reverse=True):
-        report.append(f" - {t:12} : {c} 个")
-
-    multi_level = [(n, d) for n, d in parts_pool.items() if len(d.get('items', [])) > 1]
-    report.append(f"\n[多等级零件] 共 {len(multi_level)} 组")
-    for n, d in multi_level:
-        levels = [it.get('itemsLevel', '?') for it in d['items']]
-        report.append(f" - {n} ({d.get('cnName','')}) : {len(d['items'])} 级 [{', '.join(str(l) for l in levels)}]")
-
-    report.append("\n[异常数据检测]")
-    missing_cn = [n for n, d in parts_pool.items() if not d.get('cnName')]
-    if missing_cn:
-        report.append(f" [X] 缺少中文名的零件 ({len(missing_cn)}个): {', '.join(missing_cn)}")
-    else:
-        report.append(" [OK] 所有零件均包含中文名。")
-
-    missing_icon = [n for n, d in parts_pool.items() if not d.get('iconUrl')]
-    if missing_icon:
-        report.append(f" [X] 缺少 iconUrl 的零件 ({len(missing_icon)}个): {', '.join(missing_icon)}")
-    else:
-        report.append(" [OK] 所有零件均包含 iconUrl。")
-
-    final_report = "\n".join(report)
-    print(final_report)
-    with open(REPORT_OUT, "w", encoding="utf-8") as f:
-        f.write(final_report)
-    print(f"\n[报告] 统计报告已保存至: {REPORT_OUT}")
+    ReportGenerator.generate(parts_pool, OUTPUT_DIR,
+                             report_prefix='零件',
+                             group_field='objType')
     print(f"\n处理完成！提取零件分组: {len(parts_pool)}")
 
 

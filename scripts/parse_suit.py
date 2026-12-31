@@ -76,62 +76,28 @@ def parse_suit_father(father_node, gather_cn_name, gather_range):
 
 def generate_summary(suit_pool):
     """生成数据统计报告"""
-    report = []
-    report.append("=" * 50)
-    report.append(f" 爆枪突击套装数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    report.append("=" * 50)
+    lines = ReportGenerator.build_lines(
+        suit_pool, report_prefix='套装',
+        cn_field='fatherCnName', group_field='category'
+    )
 
-    total_count = len(suit_pool)
-    report.append(f"\n[总体概况] 提取套装总数: {total_count} 个")
-
-    report.append("\n[分类统计]")
-    cat_stats = defaultdict(int)
-    for data in suit_pool.values():
-        for cat in data.get('category', ['未分类']):
-            cat_stats[cat] += 1
-    for cat, count in sorted(cat_stats.items(), key=lambda x: x[1], reverse=True):
-        report.append(f" - {cat:12} : {count} 个")
-
-    report.append("\n[部件统计]")
     part_stats = defaultdict(int)
     for data in suit_pool.values():
-        part_count = len(data.get('image', []))
-        part_stats[part_count] += 1
+        part_stats[len(data.get('image', []))] += 1
+    part_lines = ["\n[部件统计]"]
     for count, suits in sorted(part_stats.items()):
-        report.append(f" - {count} 部件 : {suits} 个套装")
+        part_lines.append(f" - {count} 部件 : {suits} 个套装")
 
-    report.append("\n[重名异常检测 (同一中文名对应多个英文 ID)]")
-    cn_map = defaultdict(list)
-    for name, data in suit_pool.items():
-        cn = data.get('fatherCnName') or "[缺失中文名]"
-        cn_map[cn].append(name)
-    dup_count = 0
-    for cn, names in cn_map.items():
-        if len(names) > 1:
-            dup_count += 1
-            report.append(f" [!] 名称: {cn}")
-            report.append(f"     关联ID: {', '.join(names)}")
-    if dup_count == 0:
-        report.append(" [OK] 未发现重名冲突。")
-    else:
-        report.append(f"\n 共发现 {dup_count} 组重名套装。")
+    insert_at = next((i for i, ln in enumerate(lines) if '[重名异常检测' in ln), len(lines))
+    lines = lines[:insert_at] + part_lines + lines[insert_at:]
 
-    report.append("\n[异常数据检测]")
-    missing_cn = [n for n, d in suit_pool.items() if not d.get('fatherCnName')]
-    if missing_cn:
-        report.append(f" [X] 缺少中文名 (cnName) 的套装 ({len(missing_cn)}个):")
-        report.append(f"    {', '.join(missing_cn[:20])}...")
-    else:
-        report.append(" [OK] 所有套装均包含中文名。")
-
-    missing_images = [n for n, d in suit_pool.items() if not d.get('image')]
-    if missing_images:
-        report.append(f" [X] 缺少部件的套装 ({len(missing_images)}个):")
-        report.append(f"    {', '.join(missing_images)}...")
-    else:
-        report.append(" [OK] 所有套装均包含至少一个部件。")
-
-    final_report = "\n".join(report)
+    report = [
+        "=" * 50,
+        f" 爆枪突击套装数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        "=" * 50,
+        "",
+    ] + lines
+    final_report = "\n".join(report) + "\n"
     print(final_report)
     report_path = os.path.join(OUTPUT_DIR, '处理报告.txt')
     os.makedirs(OUTPUT_DIR, exist_ok=True)

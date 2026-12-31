@@ -15,11 +15,10 @@ XML 结构：<data> → <normal>（分组容器）→ <one name/cnName>（奖励
 """
 import json
 import os
-import datetime
 
 import xml.etree.ElementTree as ET
 
-from core import XmlCleaner, ValueConverter, extract_gifts
+from core import XmlCleaner, ValueConverter, ReportGenerator, extract_gifts
 from config import is_skipped_xml
 
 XML_DIR = './xml'
@@ -45,8 +44,6 @@ def run_askgift_processor():
         raise FileNotFoundError('未在 %s 下找到未屏蔽的 askGiftClass.bin 文件' % XML_DIR)
 
     result = {}
-    duplicates = []
-    non_gift_tags = []
 
     for fname in files:
         path = os.path.join(XML_DIR, fname)
@@ -67,50 +64,25 @@ def run_askgift_processor():
             if not name:
                 print('  [警告] 跳过缺少 name 属性的 one 节点')
                 continue
-            if name in result:
-                duplicates.append(name)
 
             entry = {}
             for k, v in one.attrib.items():
                 if k != 'name':
                     entry[k] = ValueConverter.to_smart_value(v, k)
 
-            for sub in one:
-                if sub.tag != 'gift':
-                    non_gift_tags.append('%s/%s' % (name, sub.tag))
-
             gifts = extract_gifts(one)
             if gifts:
                 entry['gift'] = gifts
             result[name] = entry
-            print('  解析奖励组：%s (%s)，礼物 %d 项' % (name, entry.get('cnName', ''), len(gifts)))
 
     out_path = os.path.join(OUTPUT_DIR, 'askGift.json')
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print('已输出：%s（共 %d 个奖励组）' % (out_path, len(result)))
 
-    report_lines = [
-        '=' * 50,
-        ' askGift 奖励数据处理报告 - %s' % datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-        '=' * 50,
-        '',
-        '源文件：%s' % ', '.join(files),
-        '输出文件：%s' % out_path,
-        '对应上传 wiki 页面：Data:askGift.json',
-        '奖励组总数：%d' % len(result),
-    ]
-    for k, v in result.items():
-        report_lines.append('  - %-16s %-10s gift 项数 %d' % (k, v.get('cnName', ''), len(v.get('gift', []))))
-    report_lines.append('')
-    report_lines.append('[重名检测] %s' % ('未发现重名' if not duplicates else '重名已覆盖：%s' % ', '.join(duplicates)))
-    if non_gift_tags:
-        report_lines.append('[提示] 存在非 gift 子标签未导出：%s' % ', '.join(non_gift_tags))
-
-    report_text = '\n'.join(report_lines) + '\n'
-    with open(os.path.join(OUTPUT_DIR, '处理报告.txt'), 'w', encoding='utf-8') as f:
-        f.write(report_text)
-    print('处理完成！共 %d 个奖励组' % len(result))
+    ReportGenerator.generate(result, OUTPUT_DIR,
+                             report_prefix='奖励组',
+                             group_field=None)
     return result
 
 

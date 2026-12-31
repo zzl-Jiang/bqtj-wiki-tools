@@ -8,9 +8,8 @@
 import os
 import json
 import glob as glob_module
-import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter
+from core import XmlCleaner, ValueConverter, ReportGenerator
 from config import is_skipped_xml
 
 # --- 配置 ---
@@ -103,33 +102,10 @@ def run_peak_processor():
     print(f"peakPro JSON: {pro_path} ({len(pro_list)} 个属性)")
 
     # ======== 报告 ========
-    report = []
-    report.append("=" * 50)
-    report.append(f" 爆枪突击巅峰等级数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    report.append("=" * 50)
-    report.append(f"\n[总体概况]")
-    report.append(f" 经验表 body: {len(exp_list)} 个")
-    for e in exp_list:
-        exps = e.get('exps', [])
-        first = exps[0] if exps else '-'
-        last = exps[-1] if exps else '-'
-        report.append(f" - {e.get('name', '?')} ({e.get('cnName', '')}): {len(exps)} 条经验"
-                      f"（{first} → {last}）")
-    report.append(f" 属性词条: {len(pro_list)} 个")
-    for p in pro_list:
-        extra = f" add={p.get('add')}" if 'add' in p else ''
-        if p.get('skill'):
-            extra += f" skill={p['skill']}"
-        report.append(f" - {p.get('name', '?'):20} ({p.get('cnName', '')}): max={p.get('max')}{extra}")
-
-    final_report = "\n".join(report)
-    print(final_report)
-    report_path = os.path.join(OUTPUT_DIR, '处理报告.txt')
-    with open(report_path, 'w', encoding='utf-8') as f:
-        f.write(final_report)
-    print(f"\n[报告] 统计报告已保存至: {report_path}")
-
-    print(f"\n处理完成！")
+    ReportGenerator.generate({p['name']: p for p in pro_list}, OUTPUT_DIR,
+                             report_prefix='属性词条',
+                             group_field=None)
+    print("\n处理完成！")
 
 
 if __name__ == '__main__':

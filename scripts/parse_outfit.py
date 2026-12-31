@@ -7,9 +7,8 @@
 import os
 import json
 import glob as glob_module
-import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, clean_str
+from core import XmlCleaner, ValueConverter, clean_str, ReportGenerator
 from config import is_skipped_xml
 
 # --- 配置 ---
@@ -67,37 +66,10 @@ def run_outfit_processor():
     print(f"Outfit JSON: {outfit_path} ({len(outfit_list)} 个套件)")
 
     # ======== 报告 ========
-    report = []
-    report.append("=" * 50)
-    report.append(f" 爆枪突击套件数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    report.append("=" * 50)
-    report.append(f"\n[总体概况] 提取套件总数: {len(outfit_list)} 个")
-
-    total_musts = sum(len(o.get('musts', [])) for o in outfit_list)
-    report.append(f" 装备要求总数: {total_musts} 条")
-
-    report.append("\n[套件列表]")
-    for o in outfit_list:
-        skill = o.get('skill', '')
-        hurt = ' [无双]' if o.get('hurtB') else ''
-        report.append(f" - {o.get('name', '?'):20} ({o.get('cnName', '')}){hurt}: "
-                      f"{len(o.get('musts', []))} 条要求, skill={skill}")
-
-    report.append("\n[异常数据检测]")
-    missing_cn = [o.get('name') for o in outfit_list if not o.get('cnName')]
-    if missing_cn:
-        report.append(f" [X] 缺少中文名的套件 ({len(missing_cn)}个): {', '.join(missing_cn)}")
-    else:
-        report.append(" [OK] 所有套件均包含中文名。")
-
-    final_report = "\n".join(report)
-    print(final_report)
-    report_path = os.path.join(OUTPUT_DIR, '处理报告.txt')
-    with open(report_path, 'w', encoding='utf-8') as f:
-        f.write(final_report)
-    print(f"\n[报告] 统计报告已保存至: {report_path}")
-
-    print(f"\n处理完成！")
+    ReportGenerator.generate({o['name']: o for o in outfit_list}, OUTPUT_DIR,
+                             report_prefix='套件',
+                             group_field=None)
+    print("\n处理完成！")
 
 
 if __name__ == '__main__':

@@ -9,7 +9,7 @@ import json
 import glob as glob_module
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, clean_str, extract_gifts
+from core import XmlCleaner, ValueConverter, clean_str, extract_gifts, ReportGenerator
 from config import is_skipped_xml
 
 # --- 配置 ---
@@ -105,33 +105,21 @@ def run_wilder_processor():
           f"({len(father_groups)} 个区域 / {total_boss} 个首领 / {total_drop} 条掉落)")
 
     # ======== 报告 ========
-    report = []
-    report.append("=" * 50)
-    report.append(f" 爆枪突击秘境数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    report.append("=" * 50)
-    report.append(f"\n[总体概况]")
-    report.append(f" 区域数: {len(father_groups)} 个")
-    report.append(f" 首领数: {total_boss} 个")
-    report.append(f" 掉落条目: {total_drop} 条")
+    pool = {i['name']: i for g in father_groups for i in g['item']}
+    lines = ReportGenerator.build_lines(pool, report_prefix='秘境首领', group_field='fatherCnName')
+    lines = [
+        lines[0],
+        f"区域数: {len(father_groups)} 个",
+        f"掉落条目: {total_drop} 条",
+    ] + lines[1:]
 
-    report.append("\n[区域统计]")
-    for g in father_groups:
-        report.append(f" - {g['@name']:12} ({g['@cnName']}): {len(g['item'])} 个首领")
-
-    report.append("\n[首领列表]")
-    for g in father_groups:
-        for it in g['item']:
-            report.append(f" - [{g['@cnName']}] {it.get('name', '?'):20} "
-                          f"({it.get('cnName', '')}): {len(it.get('drops', []))} 条掉落")
-
-    report.append("\n[异常数据检测]")
-    missing_cn = [it.get('name') for g in father_groups for it in g['item'] if not it.get('cnName')]
-    if missing_cn:
-        report.append(f" [X] 缺少中文名的首领 ({len(missing_cn)}个): {', '.join(missing_cn)}")
-    else:
-        report.append(" [OK] 所有首领均包含中文名。")
-
-    final_report = "\n".join(report)
+    report = [
+        "=" * 50,
+        f" 爆枪突击秘境首领处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        "=" * 50,
+        "",
+    ] + lines
+    final_report = "\n".join(report) + "\n"
     print(final_report)
     report_path = os.path.join(OUTPUT_DIR, '处理报告.txt')
     with open(report_path, 'w', encoding='utf-8') as f:

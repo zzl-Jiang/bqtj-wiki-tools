@@ -10,7 +10,7 @@ import json
 import glob as glob_module
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter
+from core import XmlCleaner, ValueConverter, ReportGenerator
 from config import is_skipped_xml
 
 # --- 配置 ---
@@ -141,28 +141,20 @@ def run_unend_processor():
     print(f"Excel: {excel_path} ({len(excel_data)} 行)")
 
     # ======== 报告 ========
-    report = []
-    report.append("=" * 50)
-    report.append(f" 爆枪突击虚天塔数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    report.append("=" * 50)
-    report.append(f"\n[总体概况]")
-    report.append(f" 出场角色 body: {len(enemy_list)} 个")
-    report.append(f" 点数 pro: {len(pro_list)} 条")
+    enemy_pool = {e['name']: e for e in enemy_list}
+    pro_pool = {p['name']: p for p in pro_list}
+    lines = [
+        "=" * 50,
+        f" 爆枪突击虚天塔数据处理报告 - {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        "=" * 50,
+        "",
+        "【出场角色分组】",
+    ]
+    lines.extend(ReportGenerator.build_lines(enemy_pool, report_prefix='出场角色分组', group_field=None))
+    lines.extend(["", "【点数 pro 词条】"])
+    lines.extend(ReportGenerator.build_lines(pro_pool, report_prefix='点数词条', group_field='father'))
 
-    report.append("\n[出场角色分类]")
-    for e in enemy_list:
-        body_count = len(e.get('bodys', []))
-        report.append(f" - {e.get('name', '?'):20} ({e.get('cnName', '')}): {body_count} 个")
-
-    report.append("\n[点数 pro 分类 (father)]")
-    from collections import defaultdict
-    pro_stats = defaultdict(int)
-    for p in pro_list:
-        pro_stats[p.get('father', 'unknown')] += 1
-    for f_name, count in sorted(pro_stats.items()):
-        report.append(f" - {f_name:12} : {count} 条")
-
-    final_report = "\n".join(report)
+    final_report = "\n".join(lines) + "\n"
     print(final_report)
     report_path = os.path.join(OUTPUT_DIR, '处理报告.txt')
     with open(report_path, 'w', encoding='utf-8') as f:
