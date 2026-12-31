@@ -6,46 +6,15 @@
 """
 import os
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, OutputWriter, ReportGenerator, clean_str
+from core import XmlCleaner, ValueConverter, OutputWriter, ReportGenerator, clean_str, extract_gifts
 from config import is_skipped_xml
 
 # --- 配置 ---
 XML_DIR = './xml'
 OUTPUT_DIR = './data/achieve'
 
-# gift 字段顺序
-GIFT_KEYS = ['type', 'name', 'num', 'color', 'lv', 'childType', 'numExtra', 'tipB', 'dropName', 'pro', 'sp']
-
 # 整数属性
 INT_ATTRS = {'unlockLv', 'achieveDiff'}
-
-
-def parse_gift_string(gift_str):
-    """解析 <gift> 标签内的分号分隔字符串，返回字典或 None"""
-    if not gift_str or not gift_str.strip():
-        return None
-
-    parts = gift_str.strip().split(';')
-    gift_obj = {}
-
-    for i, prop_name in enumerate(GIFT_KEYS):
-        if i >= len(parts):
-            break
-        value_str = parts[i].strip()
-        if not value_str:
-            continue
-
-        if prop_name == 'tipB':
-            gift_obj[prop_name] = value_str.lower() in ('true', '1')
-        elif prop_name in ('num', 'pro', 'sp', 'lv'):
-            try:
-                gift_obj[prop_name] = float(value_str) if '.' in value_str else int(value_str)
-            except ValueError:
-                gift_obj[prop_name] = value_str
-        else:
-            gift_obj[prop_name] = value_str
-
-    return gift_obj if gift_obj else None
 
 
 def parse_achieve_node(achieve_node, gather_attrs, father_attrs):
@@ -71,11 +40,9 @@ def parse_achieve_node(achieve_node, gather_attrs, father_attrs):
     if desc_node is not None and desc_node.text and desc_node.text.strip():
         achieve_data['description'] = desc_node.text.strip()
 
-    gift_node = achieve_node.find('gift')
-    if gift_node is not None and gift_node.text:
-        parsed_gift = parse_gift_string(gift_node.text)
-        if parsed_gift:
-            achieve_data['gift'] = parsed_gift
+    gifts = extract_gifts(achieve_node)
+    if gifts:
+        achieve_data['gift'] = gifts
 
     condition_node = achieve_node.find('condition')
     if condition_node is not None and condition_node.attrib:

@@ -19,13 +19,11 @@ import datetime
 
 import xml.etree.ElementTree as ET
 
-from core import XmlCleaner, ValueConverter
+from core import XmlCleaner, ValueConverter, extract_gifts
 from config import is_skipped_xml
 
 XML_DIR = './xml'
 OUTPUT_DIR = './data/others/askgift'
-
-GIFT_KEYS = ['type', 'name', 'num']
 
 
 def find_askgift_files(xml_dir):
@@ -36,21 +34,6 @@ def find_askgift_files(xml_dir):
         f for f in os.listdir(xml_dir)
         if f.endswith('.bin') and f.endswith('askGiftClass.bin') and not is_skipped_xml(f)
     )
-
-
-def parse_gift_text(gift_text):
-    """解析分号分隔的 gift 文本（如 things;skillStone;3）。非标准三段格式时保留原始字符串。"""
-    text = (gift_text or '').strip()
-    if not text:
-        return None
-    parts = text.split(';')
-    if len(parts) == 3:
-        return {
-            'type': parts[0].strip(),
-            'name': parts[1].strip(),
-            'num': ValueConverter.to_smart_value(parts[2].strip()),
-        }
-    return text
 
 
 def run_askgift_processor():
@@ -92,16 +75,13 @@ def run_askgift_processor():
                 if k != 'name':
                     entry[k] = ValueConverter.to_smart_value(v, k)
 
-            gifts = []
             for sub in one:
-                if sub.tag == 'gift':
-                    parsed = parse_gift_text(sub.text)
-                    if parsed is not None:
-                        gifts.append(parsed)
-                else:
+                if sub.tag != 'gift':
                     non_gift_tags.append('%s/%s' % (name, sub.tag))
 
-            entry['gift'] = gifts
+            gifts = extract_gifts(one)
+            if gifts:
+                entry['gift'] = gifts
             result[name] = entry
             print('  解析奖励组：%s (%s)，礼物 %d 项' % (name, entry.get('cnName', ''), len(gifts)))
 
@@ -121,7 +101,7 @@ def run_askgift_processor():
         '奖励组总数：%d' % len(result),
     ]
     for k, v in result.items():
-        report_lines.append('  - %-16s %-10s gift 项数 %d' % (k, v.get('cnName', ''), len(v['gift'])))
+        report_lines.append('  - %-16s %-10s gift 项数 %d' % (k, v.get('cnName', ''), len(v.get('gift', []))))
     report_lines.append('')
     report_lines.append('[重名检测] %s' % ('未发现重名' if not duplicates else '重名已覆盖：%s' % ', '.join(duplicates)))
     if non_gift_tags:

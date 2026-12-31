@@ -10,15 +10,12 @@ import json
 import glob as glob_module
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter
+from core import XmlCleaner, ValueConverter, extract_gifts
 from config import is_skipped_xml
 
 # --- 配置 ---
 XML_DIR = './xml'
 OUTPUT_DIR = './data/others/blackmarket'
-
-# gift 字段顺序：type;name;num
-GIFT_KEYS = ['type', 'name', 'num']
 
 
 def _parse_price_levels(text):
@@ -34,18 +31,6 @@ def _parse_price_levels(text):
                 result.append(float(v))
             except ValueError:
                 result.append(v)
-    return result
-
-
-def parse_gift_text(text):
-    """解析 gift 文本 'type;name;num'"""
-    if not text or not text.strip():
-        return None
-    parts = text.strip().split(';')
-    result = {}
-    for i, part in enumerate(parts):
-        if i < len(GIFT_KEYS) and part:
-            result[GIFT_KEYS[i]] = ValueConverter.to_smart_value(part, GIFT_KEYS[i])
     return result
 
 
@@ -73,12 +58,9 @@ def run_blackmarket_processor():
                 else:
                     entry[k] = ValueConverter.to_smart_value(v, k)
 
-            gifts = []
-            for gift_node in one_node.findall('gift'):
-                parsed = parse_gift_text(gift_node.text)
-                if parsed:
-                    gifts.append(parsed)
-            entry['gifts'] = gifts
+            gifts = extract_gifts(one_node)
+            if gifts:
+                entry['gift'] = gifts
 
             things_list.append(entry)
 
@@ -126,7 +108,7 @@ def run_blackmarket_processor():
     report.append(f"\n[总体概况]")
     report.append(f" 黑市商品分类: {len(things_list)} 个")
     for t in things_list:
-        report.append(f" - {t.get('name', '?'):30} ({t.get('cnName', '')}): {len(t.get('gifts', []))} 件商品")
+        report.append(f" - {t.get('name', '?'):30} ({t.get('cnName', '')}): {len(t.get('gift', []))} 件商品")
     report.append(f" 商品价格 body: {len(price_list)} 个")
     for p in price_list:
         report.append(f" - {p.get('name', '?')} ({p.get('cnName', '')}): {len(p.get('prices', []))} 个价格")

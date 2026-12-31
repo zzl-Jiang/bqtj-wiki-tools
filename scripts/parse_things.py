@@ -11,7 +11,7 @@ import glob
 import datetime
 import xml.etree.ElementTree as ET
 from typing import Dict, Any
-from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, clean_str, extract_father_attrs, iter_clean_xml_roots
+from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, clean_str, extract_father_attrs, iter_clean_xml_roots, parse_gift_element
 from config import is_skipped_xml
 
 # ============================================================
@@ -27,28 +27,6 @@ SUIT_JSON_DIR = './data/suit/json'
 # ============================================================
 #  XML 解析工具
 # ============================================================
-
-# Things 特有的 gift 标签字段映射
-GIFT_KEYS = ["type", "name", "num", "color", "lv", "childType", "numExtra", "tipB", "dropName"]
-
-
-# ============================================================
-#  XML 解析工具
-# ============================================================
-
-def parse_gift_element(element):
-    """解析 gift 标签的内容和属性"""
-    obj = {}
-    if element.attrib:
-        for k, v in element.attrib.items():
-            obj[k] = ValueConverter.to_smart_value(v, k)
-    if element.text and element.text.strip():
-        parts = element.text.strip().split(';')
-        for i, part in enumerate(parts):
-            if i < len(GIFT_KEYS) and part:
-                obj[GIFT_KEYS[i]] = ValueConverter.to_smart_value(part, GIFT_KEYS[i])
-    return obj
-
 
 
 def parse_things_node(things_node, father_attrs):

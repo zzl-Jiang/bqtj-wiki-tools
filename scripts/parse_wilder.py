@@ -9,7 +9,7 @@ import json
 import glob as glob_module
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, clean_str
+from core import XmlCleaner, ValueConverter, clean_str, extract_gifts
 from config import is_skipped_xml
 
 # --- 配置 ---
@@ -23,21 +23,6 @@ def _find_xml(pattern):
         if not is_skipped_xml(os.path.basename(path)):
             return path
     return None
-
-
-def parse_gift_text(gift_str):
-    """解析 gift 文本（格式: type;name;num）"""
-    if not gift_str or not gift_str.strip():
-        return None
-    parts = [p.strip() for p in gift_str.strip().split(';')]
-    if len(parts) < 2:
-        return None
-    obj = {'type': parts[0]}
-    if len(parts) >= 2:
-        obj['name'] = parts[1]
-    if len(parts) >= 3:
-        obj['num'] = ValueConverter.to_smart_value(parts[2], 'num')
-    return obj
 
 
 def _attrs_to_dict(node):
@@ -57,16 +42,9 @@ def parse_drop_node(drop_node):
     """解析 <drop> 节点：保留全部属性 + 所有 gift"""
     drop = _attrs_to_dict(drop_node)
 
-    gifts = []
-    for gift_node in drop_node.findall('gift'):
-        parsed = parse_gift_text(gift_node.text)
-        if parsed:
-            gifts.append(parsed)
-
-    if len(gifts) == 1:
-        drop['gift'] = gifts[0]
-    elif gifts:
-        drop['gifts'] = gifts
+    gifts = extract_gifts(drop_node)
+    if gifts:
+        drop['gift'] = gifts
 
     return drop
 

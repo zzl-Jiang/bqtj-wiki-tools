@@ -36,6 +36,7 @@ data/        - 生成的输出文件（JSON + Excel，已加入 gitignore）
   - 以 `0x` 开头的值 → 保留为十六进制字符串（颜色值）
   - Python 字典字面量（`{'key': value}`）→ dict 对象
   - 数字字符串 → 整数/浮点数
+- `parse_gift_text` / `parse_gift_element` / `extract_gifts` ([gift.py](core/gift.py)) - 通用 gift 解析（分号位置表对齐官方 `GiftAddDefine.pro_arr2`），所有 `<gift>` 解析统一调用此模块
 
 ### 脚本 (`scripts/`)
 
@@ -201,6 +202,7 @@ pip install -e .
 - **汇总 JSON 文件**：所有实体合并为一个数组，`data/<type>/<类型>数据汇总_*.json`
 - **Excel 批量文件**：生成时附带时间戳，用于 HuijiBot 批量上传，存放在 `data/<type>/`
 - **纯 JSON 处理器**：不生成 Excel 的处理器（active、askgift、blackmarket、death、head、shop、outfit、peak、property、wilder）输出到 `data/others/<type>/`
+- **Gift 统一约定**：所有 `<gift>` 子标签统一由 `core/gift.py` 解析，以 `gift` 键挂载为**数组**（无 `<gift>` 则不写该键）；只保留 XML 中显式出现的字段与属性（不写默认值，默认值由下游补全），`num/pro/sp/showLv` 为数值、`tipB` 为布尔，其余（含 `color`/`lv`）为字符串
 
 ### 版本变动检测
 

@@ -10,39 +10,12 @@ import json
 import os
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, clean_str
+from core import XmlCleaner, ValueConverter, clean_str, extract_gifts
 from config import is_skipped_xml
 
 # --- 配置 ---
 XML_DIR = './xml'
 OUTPUT_DIR = './data/others/active'
-
-# 活跃度奖励的 gift 子标签字段顺序（type;name;num，3 字段）
-ACTIVE_GIFT_KEYS = ['type', 'name', 'num']
-
-
-def parse_active_gift_string(gift_str):
-    """
-    解析活跃度奖励的 <gift> 子标签内容。
-
-    格式: type;name;num（如 "things;skillFleshCard;1"）
-    返回: {"type": "things", "name": "skillFleshCard", "num": 1}
-    解析失败时返回原始字符串作为备用。
-    """
-    if not gift_str or not gift_str.strip():
-        return None
-
-    parts = gift_str.strip().split(';')
-    if len(parts) >= 3:
-        try:
-            return {
-                'type': parts[0].strip(),
-                'name': parts[1].strip(),
-                'num': int(parts[2].strip())
-            }
-        except (ValueError, IndexError):
-            return gift_str.strip()
-    return gift_str.strip()
 
 
 def parse_task_one(one_node):
@@ -76,13 +49,9 @@ def parse_gift_one(one_node):
     gift_entry['subType'] = 'gift'
 
     # 解析嵌套的 <gift> 子标签
-    nested_gifts = []
-    for gift_child in one_node.findall('gift'):
-        parsed = parse_active_gift_string(gift_child.text)
-        if parsed:
-            nested_gifts.append(parsed)
-    if nested_gifts:
-        gift_entry['gifts'] = nested_gifts
+    gifts = extract_gifts(one_node)
+    if gifts:
+        gift_entry['gift'] = gifts
 
     return gift_entry
 
