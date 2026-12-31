@@ -11,7 +11,7 @@ import glob
 import datetime
 import xml.etree.ElementTree as ET
 from typing import Dict, Any
-from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, clean_game_description, clean_str
+from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, clean_str
 from config import is_skipped_xml
 
 # ============================================================
@@ -45,23 +45,6 @@ def parse_gift_element(element):
     return obj
 
 
-def process_element(element):
-    """通用函数：处理 XML 叶子元素，根据属性/文本/子节点情况返回对应数据类型"""
-    if element.attrib and not element.text and not len(element):
-        return {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
-    if element.attrib:
-        obj = {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
-        if element.text and element.text.strip():
-            obj['value'] = ValueConverter.to_smart_value(element.text.strip(), element.tag)
-        return obj
-    if element.text and element.text.strip():
-        text = element.text.strip()
-        if element.tag == 'description':
-            return clean_game_description(text)
-        return ValueConverter.to_smart_value(text, element.tag)
-    return None
-
-
 def parse_things_node(things_node, father_attrs):
     """解析单个 <things> 节点，返回物品数据字典"""
     item_obj = {}
@@ -77,7 +60,7 @@ def parse_things_node(things_node, father_attrs):
         if tag == 'gift':
             children_dict[tag].append(parse_gift_element(child))
         else:
-            processed_value = process_element(child)
+            processed_value = XmlParser.parse_leaf(child, clean_desc=True)
             if processed_value is not None:
                 children_dict[tag].append(processed_value)
     for tag, values in children_dict.items():

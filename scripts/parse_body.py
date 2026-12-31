@@ -15,21 +15,6 @@ XML_DIR = './xml'
 OUTPUT_DIR = './data/body'
 
 
-def process_element(element):
-    """通用函数，处理 XML 叶子元素"""
-    if element.attrib and not element.text and not len(element):
-        return {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
-    if element.attrib:
-        obj = {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
-        if element.text and element.text.strip():
-            obj['value'] = ValueConverter.to_smart_value(element.text.strip(), element.tag)
-        return obj
-    if element.text and element.text.strip():
-        text = element.text.strip()
-        return ValueConverter.to_smart_value(text, element.tag)
-    return None
-
-
 def parse_body_node(body_node, father_attrs):
     """解析单个 <body> 节点，返回角色数据字典"""
     item_obj = {}
@@ -60,7 +45,7 @@ def parse_body_node(body_node, father_attrs):
             for hurt_node in child.findall('hurt'):
                 hurt_obj = {}
                 for hurt_child in hurt_node:
-                    processed = process_element(hurt_child)
+                    processed = XmlParser.parse_leaf(hurt_child)
                     if processed is not None:
                         if isinstance(processed, dict) and hurt_child.tag not in hurt_obj:
                             hurt_obj[hurt_child.tag] = processed
@@ -77,7 +62,7 @@ def parse_body_node(body_node, father_attrs):
                         hurt_obj[k] = ValueConverter.to_smart_value(v, k)
                 children_dict[tag].append(hurt_obj)
         else:
-            processed = process_element(child)
+            processed = XmlParser.parse_leaf(child)
             if processed is not None:
                 children_dict[tag].append(processed)
 

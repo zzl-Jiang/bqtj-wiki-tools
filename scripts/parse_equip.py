@@ -8,27 +8,12 @@ from collections import defaultdict
 import os
 import datetime
 import xml.etree.ElementTree as ET
-from core import XmlCleaner, ValueConverter, OutputWriter, ReportGenerator, clean_str
+from core import XmlCleaner, XmlParser, ValueConverter, OutputWriter, ReportGenerator, clean_str
 from config import is_skipped_xml
 
 # --- 配置 ---
 XML_DIR = './xml'
 OUTPUT_DIR = './data/equip'
-
-
-def process_element(element):
-    """通用函数，处理 XML 叶子元素"""
-    if element.attrib and not element.text and not len(element):
-        return {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
-    if element.attrib:
-        obj = {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
-        if element.text and element.text.strip():
-            obj['value'] = ValueConverter.to_smart_value(element.text.strip(), element.tag)
-        return obj
-    if element.text and element.text.strip():
-        text = element.text.strip()
-        return ValueConverter.to_smart_value(text, element.tag)
-    return None
 
 
 def get_equip_key(equip_data):
@@ -61,7 +46,7 @@ def parse_equip_node(equip_node, father_attrs):
         tag = child.tag
         if tag not in children_dict:
             children_dict[tag] = []
-        processed = process_element(child)
+        processed = XmlParser.parse_leaf(child)
         if processed is not None:
             children_dict[tag].append(processed)
 

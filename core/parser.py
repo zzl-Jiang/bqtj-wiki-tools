@@ -2,6 +2,7 @@ import xml.etree.ElementTree as ET
 import json
 from typing import Any, Dict, Union
 from .converter import ValueConverter
+from .cleaner import clean_game_description
 
 class XmlParser:
     '''
@@ -9,6 +10,29 @@ class XmlParser:
     将清洗后的 XML 结构转化为嵌套的 Python 字典，以便生成 JSON。
     针对游戏特有的 <obj> 标签（内嵌 JSON 格式字符串）做了特殊适配。
     '''
+
+    @staticmethod
+    def parse_leaf(element: ET.Element, clean_desc: bool = False) -> Any:
+        '''
+        通用叶子/属性节点转换（供 body/equip/things 等处理器复用，保持原 process_element 语义）：
+        1. 仅有属性：返回属性键值字典；
+        2. 有属性且有文本：属性字典外加 'value' 键保存文本转换值；
+        3. 无属性有文本：返回文本转换值（clean_desc=True 且标签为 description 时用 clean_game_description 清洗）；
+        4. 其余情况：返回 None。
+        '''
+        if element.attrib and not element.text and not len(element):
+            return {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
+        if element.attrib:
+            obj = {k: ValueConverter.to_smart_value(v, k) for k, v in element.attrib.items()}
+            if element.text and element.text.strip():
+                obj['value'] = ValueConverter.to_smart_value(element.text.strip(), element.tag)
+            return obj
+        if element.text and element.text.strip():
+            text = element.text.strip()
+            if clean_desc and element.tag == 'description':
+                return clean_game_description(text)
+            return ValueConverter.to_smart_value(text, element.tag)
+        return None
 
     @staticmethod
     def to_dict(element: ET.Element) -> Any:
