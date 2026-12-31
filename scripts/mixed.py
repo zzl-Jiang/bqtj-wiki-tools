@@ -9,7 +9,6 @@
 """
 import glob
 import hashlib
-import json
 import os
 import re
 import subprocess
@@ -46,43 +45,49 @@ def build_script_map(scripts_dir):
     return mapping
 
 
-def snapshot(data_dir):
+def snapshot(data_dir, subdirs=None):
     """
-    为 data 目录生成内容指纹，返回 {归一化相对路径: 内容哈希}。
+    为 data 目录生成内容指纹，返回 {相对于 data_dir 的归一化路径: 文件内容哈希}。
 
     - 文件名中的时间戳被归一化为 _<TS>，避免每次运行都判定为新增
-    - 同一归一化路径存在多个文件时，只取修改时间最新的那个
+    - 同一归一化路径存在多个文件时，先按 mtime 选出最新文件再读取（不打开旧副本）
+    - 直接对文件原始字节算 MD5，省去逐个 json.load / dumps 的开销
+    - subdirs 不为 None 时只扫描 data_dir 下指定的子目录（返回键仍相对于 data_dir）
     - 只统计 .json 文件（.xlsx 内容由 json 派生，.txt 报告含时间戳）
     """
+    if subdirs is None:
+        scan_dirs = [data_dir]
+    else:
+        clean_subs = sorted({s.replace('\\', '/').strip('/') for s in subdirs if s})
+        kept = []
+        for s in clean_subs:
+            if not any(s == k or s.startswith(k + '/') for k in kept):
+                kept.append(s)
+        scan_dirs = [os.path.join(data_dir, s) for s in kept] if kept else [data_dir]
+
+    newest = {}
+    for scan_dir in scan_dirs:
+        for root, _, files in os.walk(scan_dir):
+            for fname in files:
+                if not fname.endswith('.json'):
+                    continue
+                path = os.path.join(root, fname)
+                rel = os.path.relpath(path, data_dir).replace('\\', '/')
+                key = TS_RE.sub('_<TS>', rel)
+                try:
+                    mtime = os.path.getmtime(path)
+                except OSError:
+                    continue
+                if key not in newest or newest[key][0] < mtime:
+                    newest[key] = (mtime, path)
+
     snap = {}
-    newest_mtime = {}
-
-    for root, _, files in os.walk(data_dir):
-        for fname in files:
-            if not fname.endswith('.json'):
-                continue
-            path = os.path.join(root, fname)
-            rel = os.path.relpath(path, data_dir).replace('\\', '/')
-            key = TS_RE.sub('_<TS>', rel)
-
-            try:
-                mtime = os.path.getmtime(path)
-            except OSError:
-                continue
-            if key in newest_mtime and newest_mtime[key] >= mtime:
-                continue
-
-            try:
-                with open(path, 'r', encoding='utf-8') as f:
-                    payload = json.load(f)
-                digest = hashlib.md5(
-                    json.dumps(payload, ensure_ascii=False, sort_keys=True).encode('utf-8')
-                ).hexdigest()
-            except (OSError, ValueError):
-                continue
-
-            newest_mtime[key] = mtime
-            snap[key] = digest
+    for key, (_, path) in newest.items():
+        try:
+            with open(path, 'rb') as f:
+                snap[key] = hashlib.md5(f.read()).hexdigest()
+        except OSError:
+            continue
 
     return snap
 

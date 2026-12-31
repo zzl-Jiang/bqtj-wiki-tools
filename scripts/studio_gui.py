@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import messagebox, scrolledtext, ttk
@@ -641,9 +642,29 @@ class StudioApp:
         return rc, ''.join(captured)
 
     def _worker_main(self, steps):
+        # 只快照本次涉及脚本对应的输出目录（未勾选的数据集不会被这些脚本改写）
+        task_names = set()
+        for _label, cmd in steps:
+            for arg in cmd:
+                base = os.path.basename(arg)
+                if base.startswith('parse_') and base.endswith('.py'):
+                    task_names.add(base[:-3])
+        out_dirs = sorted({
+            self.script_info_map[n]['output_dir']
+            for n in task_names
+            if n in self.script_info_map and self.script_info_map[n].get('output_dir')
+        })
+        subdirs = out_dirs or None
+        scope_text = ', '.join('data/' + d for d in out_dirs) if subdirs else '全量 data/'
+
         before = {}
         try:
-            before = self.mixed_mod.snapshot('./data')
+            self.msg_queue.put(('progress', '正在记录运行前数据快照...'))
+            self.msg_queue.put(('log', '[快照] 正在记录运行前数据指纹（范围：%s）...\n' % scope_text))
+            t0 = time.time()
+            before = self.mixed_mod.snapshot(DATA_DIR, subdirs=subdirs)
+            self.msg_queue.put(('log', '[快照] 运行前快照完成（%d 项，耗时 %.2f 秒）\n'
+                                       % (len(before), time.time() - t0)))
         except Exception as exc:
             self.msg_queue.put(('log', '[警告] 运行前数据快照失败（不影响执行脚本）: %s\n' % exc))
 
@@ -665,8 +686,11 @@ class StudioApp:
             self.msg_queue.put(('log', '[严重错误] 任务调度异常终止: %s\n' % exc))
 
         try:
-            after = self.mixed_mod.snapshot('./data')
+            self.msg_queue.put(('log', '\n[快照] 正在记录运行后数据并对比变动...\n'))
+            t0 = time.time()
+            after = self.mixed_mod.snapshot(DATA_DIR, subdirs=subdirs)
             rows = compute_diff_rows(before, after, self.script_map, self.script_info_map) if before else []
+            self.msg_queue.put(('log', '[快照] 变动对比完成（耗时 %.2f 秒）\n' % (time.time() - t0)))
         except Exception as exc:
             rows = []
             self.msg_queue.put(('log', '[警告] 变动对比失败: %s\n' % exc))
